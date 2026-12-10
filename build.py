@@ -71,7 +71,7 @@ def header(file):
 """
 
 
-CTA = """<section class="cta band tight"><div class="wrap"><div><h2>Ready to engineer your next stage of growth?</h2><p>Check eligibility in two minutes. If you qualify, we'll book a 30-minute discovery call.</p></div><a class="btn ink" href="eligibility.html">Check eligibility</a></div></section>
+CTA = """<section class="cta band tight"><div class="wrap"><div><h2>Think your business is ready for the next stage?</h2><p>The eligibility check takes about two minutes. If it looks like a fit, we'll call to set up a 30-minute conversation.</p></div><a class="btn ink" href="eligibility.html">Check eligibility</a></div></section>
 """
 
 FOOT = f"""</main>
@@ -197,71 +197,81 @@ PAGES["index.html"] = ("FOICT | Growth consultancy for ₹10 crore+ businesses",
  "FOICT helps ₹10 crore+ owner-led businesses grow profit through a 90-day, results-measured programme: talent mapping, skill gap training and a 360° balanced scorecard.",
  f"""<section class="hero band"><div class="wrap">
   <div>
-    <p class="kick">Foict: the SME growth consultancy</p>
-    <h1>We create the power of <span class="accent">unfair advantage</span> in business.</h1>
-    <p class="lead">For owner-led businesses with ₹10 crore or more in turnover. In 90 days we map your talent, close the skill gaps holding growth back and put every key outcome on a weekly scorecard.</p>
-    <div class="ctas"><a class="btn pri" href="eligibility.html">Check eligibility</a><a class="btn ghost" href="programme.html">See the 90-day plan</a></div>
+    <h1>We create the power of <span class="accent">unfair advantage</span> in business</h1>
+    <p class="lead">You built a ₹10 crore company on your own judgement. Getting to ₹100 crore takes a team that can make those calls without you. That's the part we fix, in 90 days, with numbers you can check every week.</p>
+    <div class="ctas"><a class="btn pri" href="eligibility.html">Check eligibility</a><a class="btn ghost" href="programme.html">How the 90 days work</a></div>
     <p class="facts"><span><b>₹10 crore+</b> turnover</span><span><b data-n="90" data-s=" days">90 days</b> to measurable change</span><span><b data-n="150" data-s="+">150+</b> business frameworks</span></p>
   </div>
   <div class="climb" role="img" aria-label="Flight plan from a Day 1 baseline through Assess, Prioritise and Implement to a Day 90 review"><svg id="climb"></svg></div>
 </div></section>
 
-<section class="band"><div class="wrap grid2 center">
+<section class="band"><div class="wrap symp">
+  <h2>Sound familiar?</h2>
+  <ul class="symptoms">
+    <li>You still sign off every purchase above ₹25,000.</li>
+    <li>Revenue went up last year. Profit didn't.</li>
+    <li>You hired a manager to free up your time, and now you manage the manager.</li>
+    <li>A two-week holiday means the phone rings every hour.</li>
+    <li>Your best salesperson left, and two clients went with them.</li>
+    <li>Everyone is busy, but nobody can tell you this week's numbers.</li>
+  </ul>
+  <p class="aside">None of this is a sales or marketing problem. It's a people and systems problem, and it's very common at this size.</p>
+</div></section>
+
+<section class="band sage"><div class="wrap grid2 center">
   <div>
-    <h2>Out of every 100 employees in India, only 23 are engaged.</h2>
-    <p class="lead">Most teams show up but don't push the business forward. A ₹10 crore company can't reach ₹100 crore while most of its people are carried rather than carrying.</p>
+    <h2>Only 23 out of every 100 employees in India are engaged at work</h2>
+    <p class="lead">The rest turn up, do what's asked and go home. At ₹5 crore you can carry that yourself. At ₹50 crore it quietly caps you.</p>
     <div class="key">
-      <div><b style="color:#5f8a12" data-n="23" data-s="%">23%</b><span>Engaged: own their results and improve the work</span></div>
-      <div><b style="color:#5c7a6e" data-n="59" data-s="%">59%</b><span>Not engaged: present, doing the minimum</span></div>
-      <div><b style="color:#d4502f" data-n="18" data-s="%">18%</b><span>Actively disengaged: working against the goal</span></div>
+      <div><b style="color:#4a6e0a" data-n="23" data-s="%">23%</b><span>Engaged: they own their results and improve the work</span></div>
+      <div><b style="color:#4d6a5e" data-n="59" data-s="%">59%</b><span>Not engaged: present, doing the minimum</span></div>
+      <div><b style="color:#b8401f" data-n="18" data-s="%">18%</b><span>Actively disengaged: working against you</span></div>
     </div>
     {GALLUP}
   </div>
   <div class="dots" id="dots" role="img" aria-label="100 dots: 23 engaged, 59 not engaged, 18 actively disengaged"></div>
 </div></section>
 
-<section class="band sage"><div class="wrap">
-  <div class="sec-head"><h2>Three ways growth gets stuck.</h2><p class="lead">Most ₹10–100 crore businesses hit one of these walls. Each one is a people and systems problem before it is a money problem.</p></div>
-  <div class="grid3">
-    <a class="card" href="solutions.html#visibility" style="text-decoration:none">{ICONS['ship']}<h3>Brand visibility</h3><p>A strong business can still go unseen. Make the right buyers recognise you, trust you and call.</p></a>
-    <a class="card" href="solutions.html#enterprise" style="text-decoration:none">{ICONS['plane']}<h3>Build an enterprise</h3><p>Build the plane while flying it: add talent, systems and capacity without stalling revenue.</p></a>
-    <a class="card" href="solutions.html#scale" style="text-decoration:none">{ICONS['bars']}<h3>Upgrade to scale</h3><p>The next stage needs stronger systems everywhere, starting with the people flying it.</p></a>
+<section class="band"><div class="wrap">
+  <h2 style="max-width:18em">Where growth usually gets stuck</h2>
+  <div class="walls">
+    <a href="solutions.html#visibility"><h3>Nobody outside knows how good you are</h3><p>Plenty of strong ₹20 crore businesses are invisible to the buyers they want. That's brand visibility, and it's mostly marketing, not ad spend.</p><span aria-hidden="true">→</span></a>
+    <a href="solutions.html#enterprise"><h3>You're building the plane while flying it</h3><p>New people, new software, a second plant, all while this month's orders still have to go out on time.</p><span aria-hidden="true">→</span></a>
+    <a href="solutions.html#scale"><h3>What got you here won't get you there</h3><p>The systems that ran a 40-person company start to creak at 150. The upgrade starts with the people at the top.</p><span aria-hidden="true">→</span></a>
   </div>
-  <div class="ctas"><a class="btn line" href="solutions.html">Explore solutions</a></div>
 </div></section>
 
 <section class="band dark"><div class="wrap grid2 center">
-  <div><p class="kick">Free · 2 minutes · no sign-up</p><h2>How ready is your business to scale?</h2><p class="lead">Rate eight statements and get a growth readiness score across people, skills, measurement, visibility and systems, plus where to start.</p><div class="ctas"><a class="btn pri" href="diagnostic.html">Take the growth check</a></div></div>
+  <div><h2>Not sure where you stand?</h2><p class="lead">Eight honest questions, about two minutes. You'll get a score and the one area we'd look at first. Nothing is sent to us unless you choose to apply.</p><div class="ctas"><a class="btn pri" href="diagnostic.html">Take the growth check</a></div></div>
   {SCALE_SCENE}
 </div></section>
 
 <section class="band"><div class="wrap grid2">
-  <div><h2>What gets measured delivers results.</h2><p class="lead">Growth is not an accident. It is engineered with three working tools, each with a named owner inside your business.</p><div class="ctas"><a class="btn ink" href="programme.html">How the 90 days run</a></div></div>
+  <div><h2>What gets measured delivers results</h2><p class="lead">We use three working tools. Your own managers own them, and they keep using them after we've gone.</p><div class="ctas"><a class="btn ink" href="programme.html">See how the 90 days run</a></div></div>
   {TOOLS}
 </div></section>
 
 <section class="band dark"><div class="wrap">
-  <div class="sec-head"><h2>The 90-Day Promise.</h2><p class="lead">Three tangible outputs, clear owners, and progress measured every week against the baseline we record together on Day 1.</p></div>
+  <div class="sec-head"><h2>What the 90 days look like</h2><p class="lead">On Day 1 we write down where you are. Every week after that, we check the same numbers together. No surprises on Day 90.</p></div>
   {PHASES.format(a="", b="", c="", d="")}
 </div></section>
 
-<section class="band sage"><div class="wrap grid3">
-  <div class="card"><h3>Results-backed</h3><p>We agree measurable outcomes on Day 1 and put our fee behind them.</p></div>
-  <div class="card"><h3>Selective</h3><p>We take on a small number of committed owners at a time, so every engagement gets senior attention.</p></div>
-  <div class="card"><h3>Low risk to start</h3><p>₹499 assessment fee, refunded in full if we don't accept you. Full programme refund within the first 15 days.</p></div>
+<section class="band sage"><div class="wrap note">
+  <h2>Before you apply</h2>
+  <p>We charge for results, so we're careful about who we take on. We work with a small number of owners at a time, and we'll tell you on the first call if we don't think we can move your numbers.</p>
+  <p>Starting costs ₹499 for the assessment, refunded in full if we don't accept you. If the programme isn't working for you in the first 15 days, you get your money back.</p>
 </div></section>
 """ + CTA)
 
 # ---------------- SOLUTIONS ----------------
 PAGES["solutions.html"] = ("Solutions",
  "Brand visibility, building an enterprise and upgrading to scale: how FOICT solves the three growth walls ₹10–100 crore businesses hit.",
- phero("Solutions", "Three growth walls. One engineered method.", "Every business between ₹10 crore and ₹100 crore hits at least one of these. We diagnose which, then fix it with people, skills and measurement.",
-       [("01", "Brand visibility"), ("02", "Build an enterprise"), ("03", "Upgrade to scale")]) + f"""
+ phero("Solutions", "Where growth gets stuck, and what we do about it", "Most businesses between ₹10 crore and ₹100 crore hit at least one of these. Usually it shows up as a people problem long before it shows up in the P&L.",
+       None) + f"""
 <section class="band" id="visibility"><div class="wrap grid2">
   <div>
-    {ICONS['ship']}
-    <p class="kick" style="margin-top:18px">01 · Brand visibility</p>
-    <h2>A ship that travels in the night is not seen by anyone.</h2>
+    <p class="kick">Brand visibility</p>
+    <h2>A ship that travels at night isn't seen by anyone</h2>
     <p class="lead">A strong business can still go unnoticed. We make it easy for the right customers to recognise your brand, trust what you offer and start a conversation.</p>
     <ul class="fit"><li><span><b>Recognition:</b> be noticed by the right buyers, not every buyer.</span></li><li><span><b>Trust:</b> show clearly why buyers can rely on you.</span></li><li><span><b>Opportunities:</b> turn interest into qualified enquiries.</span></li></ul>
   </div>
@@ -275,9 +285,8 @@ PAGES["solutions.html"] = ("Solutions",
 
 <section class="band sage" id="enterprise"><div class="wrap grid2 center">
   <div>
-    {ICONS['plane']}
-    <p class="kick" style="margin-top:18px">02 · Build an enterprise</p>
-    <h2>Building an enterprise is like building an aeroplane while flying it.</h2>
+    <p class="kick">Building an enterprise</p>
+    <h2>Building an enterprise is like building an aeroplane while flying it</h2>
     <p class="lead">We understand how hard it is. You have to keep revenue and profit climbing while you build the capabilities that let you deliver at a bigger size.</p>
     <ul class="pills" aria-label="Enterprise capabilities"><li>Talent</li><li>Technology</li><li>Software</li><li>Infrastructure</li><li>Equipment</li></ul>
   </div>
@@ -285,7 +294,7 @@ PAGES["solutions.html"] = ("Solutions",
 </div></section>
 
 <section class="band" id="scale"><div class="wrap">
-  <div class="grid2 center" style="margin-bottom:40px"><div>{ICONS['bars']}<p class="kick" style="margin-top:18px">03 · Upgrade to scale</p><h2>What needs to change for the next stage of growth?</h2><p class="lead">Think of the jump from a small aircraft to Airbus-scale operations. A larger enterprise needs stronger systems at every point, starting with the people running it.</p></div>{SCALE_SCENE}</div>
+  <div class="grid2 center" style="margin-bottom:40px"><div><p class="kick">Upgrading to scale</p><h2>What needs to change for the next stage of growth?</h2><p class="lead">Think of the jump from a small aircraft to Airbus-scale operations. A larger enterprise needs stronger systems at every point, starting with the people running it.</p></div>{SCALE_SCENE}</div>
   <div class="plane">
     <div class="fig" role="img" aria-label="Aircraft diagram with four numbered parts: cockpit, wings, engines, landing gear"><svg id="plane"></svg></div>
     <ul class="parts">
@@ -298,7 +307,7 @@ PAGES["solutions.html"] = ("Solutions",
 </div></section>
 
 <section class="band dark"><div class="wrap grid2">
-  <div><h2>One method behind all three.</h2><p class="lead">Whatever wall you've hit, the fix starts with the same three tools, delivered inside the 90-Day Programme.</p><div class="ctas"><a class="btn pri" href="programme.html">See the programme</a></div></div>
+  <div><h2>Same three tools, whichever wall you've hit</h2><p class="lead">We don't sell a different package for each problem. The work starts in the same place every time: your people, their skills, and the numbers they own.</p><div class="ctas"><a class="btn pri" href="programme.html">See the programme</a></div></div>
   {TOOLS.replace('class="tools"', 'class="tools" style="--g:#12392f"')}
 </div></section>
 """ + CTA)
@@ -306,16 +315,16 @@ PAGES["solutions.html"] = ("Solutions",
 # ---------------- PROGRAMME ----------------
 PAGES["programme.html"] = ("90-Day Programme",
  "FOICT's 90-Day Promise: assess, prioritise, implement and review, with an ABC talent map, skills action plan and 360° balanced scorecard tracked weekly.",
- phero("90-Day Programme", "What changes between Day 1 and Day 90.", "Three working tools, clear ownership, and progress measured every week against the baseline we record together on Day 1.",
-       [("90", "days, four phases"), ("3", "tangible outputs you keep"), ("Weekly", "progress reviews")]) + f"""
+ phero("90-Day Programme", "What actually changes between Day 1 and Day 90", "We write down where you are on Day 1. Then every week, your managers and ours look at the same numbers. By Day 90 you can see exactly what moved.",
+       [("90", "days, four phases"), ("3", "working tools you keep"), ("Weekly", "progress reviews")]) + f"""
 <section class="band"><div class="wrap">
-  <h2 style="margin-bottom:36px">The flight plan.</h2>
+  <h2 style="margin-bottom:36px">How the 90 days run</h2>
   {PHASES.format(a='<ul><li>Role and bottleneck audit</li><li>KPI agreement</li><li>Day 1 baseline report</li></ul>', b='<ul><li>ABC segmentation of every role</li><li>Gaps ranked by profit impact</li><li>Owners named</li></ul>', c='<ul><li>Targeted training</li><li>Role changes</li><li>Weekly scorecard reviews</li></ul>', d='<ul><li>Day 90 vs Day 1 report</li><li>Next-90-day plan</li><li>Handover to your team</li></ul>')}
   <p class="src" style="margin-top:24px">Exact timing of Phases 2 and 3 is agreed at scope sign-off.</p>
 </div></section>
 
 <section class="band sage"><div class="wrap">
-  <div class="sec-head"><h2>Three outputs you keep.</h2><p class="lead">These aren't slide decks. They are working tools your managers use every week after we leave.</p></div>
+  <div class="sec-head"><h2>What you're left with</h2><p class="lead">Not a slide deck. Three things your managers open every Monday, long after we've finished.</p></div>
   <div class="grid3">
     <div class="card"><h3>ABC Talent Map</h3><p>A team-wide capability map with a clear decision for every role: grow, keep, change.</p></div>
     <div class="card"><h3>Skills Action Plan</h3><p>Priority skill gaps, each paired with a named owner, a training route and a date.</p></div>
@@ -325,10 +334,10 @@ PAGES["programme.html"] = ("90-Day Programme",
 
 <section class="band" id="guarantee"><div class="wrap grid2">
   <div>
-    <h2>Our guarantee, in plain words.</h2>
-    <p class="lead">Most consultancies bill for time. We charge for results: on Day 1 we agree the outcomes to measure, record the baseline, and put our fee behind them.</p>
+    <h2>How the guarantee works</h2>
+    <p class="lead">Most consultants bill by the day. We don't. On Day 1 we agree which numbers should move, write down where they are today, and our fee depends on them.</p>
     <p style="margin-top:18px"><span class="pend">Exact remedy if agreed outcomes are missed: awaiting FOICT's terms</span></p>
-    <p class="lead">That is why we choose clients carefully. A results-backed engagement only works when the owner is fully committed.</p>
+    <p class="lead">It's also why we turn people down. If the owner isn't going to show up every week, no guarantee in the world will help.</p>
   </div>
   <div class="grid2" style="gap:18px">
     <div class="dcard"><h3>FOICT owns</h3><p>Developing your people, improving how teams work, running the tools and the weekly review.</p></div>
@@ -347,7 +356,7 @@ PAGES["programme.html"] = ("90-Day Programme",
 # ---------------- ABOUT ----------------
 PAGES["about.html"] = ("About and results",
  "About FOICT, Finding Opportunities in Changing Times: who we are, how we work and results from client engagements.",
- phero("About", "Finding opportunities in changing times.", "FOICT works with a small number of owner-led businesses at a time, because a results-backed engagement only works when both sides are fully committed.") + """
+ phero("About", "Finding opportunities in changing times", "We work with a handful of owner-led businesses at a time. That's deliberate: when our fee depends on your results, we can't spread ourselves thin.") + """
 <section class="band"><div class="wrap grid2">
   <div class="founder">
     <div class="ph-img">Founder photo pending</div>
@@ -360,7 +369,7 @@ PAGES["about.html"] = ("About and results",
 </div></section>
 
 <section class="band sage" id="results"><div class="wrap">
-  <div class="sec-head"><h2>Results from real engagements.</h2><p class="lead">Each case shows the Day 1 baseline, the Day 90 result and the owner's own words.</p></div>
+  <div class="sec-head"><h2>Results from real engagements</h2><p class="lead">Each case shows the Day 1 baseline, the Day 90 result and the owner's own words.</p></div>
   <div class="grid3">
     <div class="case"><b>+__%</b><p>Case study 1: industry, turnover band, KPI moved in 90 days.</p><p><span class="pend">Pending client data</span></p></div>
     <div class="case"><b>+__%</b><p>Case study 2: before and after, with the owner's quote.</p><p><span class="pend">Pending client data</span></p></div>
@@ -376,7 +385,7 @@ PAGES["eligibility.html"] = ("Check eligibility",
   <div>
     <p class="crumbs"><a href="index.html">Home</a> / Check eligibility</p>
     <h1 style="font-size:clamp(36px,4.6vw,56px)">Want to build a <span class="accent">₹100 crore</span> business?</h1>
-    <p class="lead">We work with businesses at ₹10 crore annual turnover or more. Tell us where you are and what's holding growth back.</p>
+    <p class="lead">We work with businesses doing ₹10 crore a year or more. Tell us a bit about yours and what's getting in the way. A real person reads every one.</p>
     <ol class="steps"><li>Confirm your turnover band</li><li>Send your business assessment</li><li>Pay the ₹499 assessment fee</li><li>Book a 30-minute discovery call</li></ol>
     <p class="fee"><b>₹499</b> assessment fee, fully refunded if FOICT doesn't accept your application.</p>
   </div>
@@ -434,13 +443,13 @@ for sec, items in FAQS:
 FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, its in FAQS for q, a in its]}
 PAGES["faq.html"] = ("FAQ",
  "Answers about FOICT's results guarantee, eligibility, the ₹499 assessment fee, refunds and how the 90-Day Programme runs.",
- phero("FAQ", "Questions owners ask first.", "Straight answers on the guarantee, fees and how the work runs. Anything else, ask us on the discovery call.") +
+ phero("FAQ", "Questions we get on almost every call", "If yours isn't here, ask it on the discovery call. We'd rather you ask than guess.") +
  f'<section class="band"><div class="wrap faq"><nav class="faqnav" aria-label="FAQ sections">' + "".join(f'<a href="#{SLUG[s]}">{s}</a>' for s, _ in FAQS) + f'</nav><div>{qa}</div></div></section><script type="application/ld+json">{json.dumps(FAQ_LD, ensure_ascii=False)}</script>' + CTA)
 
 # ---------------- CONTACT ----------------
 PAGES["contact.html"] = ("Contact",
  "Contact FOICT. Start with the eligibility check, or reach us by phone, WhatsApp or email.",
- phero("Contact", "Talk to FOICT.", "The fastest route is the eligibility check: it gets your details to us and books a discovery call. We reply within one working day.") + """
+ phero("Contact", "Talk to FOICT", "The fastest route is the eligibility check: it gets your details to us and books a discovery call. We reply within one working day.") + """
 <section class="band"><div class="wrap">
   <div class="grid3" id="contactCards"></div>
   <div class="ctas"><a class="btn ink" href="eligibility.html">Check eligibility</a></div>
@@ -474,15 +483,15 @@ LEGAL = {
 <h2>How to request a refund</h2><p>Email us from the address you registered with, giving your business name and payment reference. We confirm receipt within two working days.</p>"""),
 }
 for f, (t, desc, body) in LEGAL.items():
-    PAGES[f] = (t, desc, phero(t, t + ".", desc) + f'<section class="band"><div class="legal">{DRAFT}{body.format(d=TODAY)}</div></section>')
+    PAGES[f] = (t, desc, phero(t, t, desc) + f'<section class="band"><div class="legal">{DRAFT}{body.format(d=TODAY)}</div></section>')
 
 PAGES["404.html"] = ("Page not found", "This page doesn't exist.",
- '<section class="band nf"><div><b>404</b><h1 style="font-size:36px">This page took a different flight path.</h1><div class="ctas" style="justify-content:center"><a class="btn ink" href="index.html">Go home</a><a class="btn line" href="eligibility.html">Check eligibility</a></div></div></section>')
+ '<section class="band nf"><div><b>404</b><h1 style="font-size:36px">We could not find that page</h1><div class="ctas" style="justify-content:center"><a class="btn ink" href="index.html">Go home</a><a class="btn line" href="eligibility.html">Check eligibility</a></div></div></section>')
 
 
 PAGES["diagnostic.html"] = ("Growth readiness check",
  "Free 2-minute growth readiness check for ₹10 crore+ businesses. Score your people, skills, measurement, visibility and systems, and see where to start.",
- phero("Growth check", "How ready is your business to scale?", "Rate each statement from 1 (not true) to 5 (fully true). Your score updates as you go. Nothing is sent anywhere; answers stay in your browser.") + """
+ phero("Growth check", "How ready is your business to scale?", "Be honest: 1 means not true at all, 5 means completely true. Your score updates as you go, and nothing leaves your browser.") + """
 <section class="band"><div class="wrap diag">
   <div><p class="src" style="margin:0 0 6px">Starting values are set to 3. Adjust each one to match your business.</p><div id="diag"></div></div>
   <aside class="result" aria-live="polite">
