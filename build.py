@@ -33,7 +33,7 @@ def head(file, title, desc):
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{'<base href="/">' if file == "404.html" else ""}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full}</title>
 <meta name="claude:search" content="FOICT growth consultancy website page: {title}. A multi-page site for a consultancy serving ₹10 crore+ Indian businesses, in deep green and lime with serif headlines.">
@@ -45,8 +45,9 @@ def head(file, title, desc):
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v={VER}">
 <link rel="stylesheet" href="assets/style.css?v={VER}">
 <script type="application/ld+json">{json.dumps(ORG, ensure_ascii=False)}</script>{crumb_ld(file, title)}
 </head>
@@ -60,7 +61,7 @@ def header(file):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == file else ""}>{t}</a>' for h, t in NAV)
     return f"""<header class="top">
   <div class="bar">
-    <a class="logo" href="index.html" aria-label="FOICT home">{LOGO}<span>Foict<small>The SME growth consultancy</small></span></a>
+    <a class="logo" href="index.html">{LOGO}<span>Foict<small>The SME growth consultancy</small></span></a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">{links}<a class="btn pri" href="eligibility.html"{" aria-current=\"page\"" if file == "eligibility.html" else ""}>Check eligibility</a></nav>
   </div>
@@ -77,12 +78,12 @@ FOOT = f"""</main>
 <footer class="foot">
   <div class="cols">
     <div class="about">
-      <a class="logo" href="index.html" aria-label="FOICT home">{LOGO}<span>Foict</span></a>
+      <a class="logo" href="index.html">{LOGO}<span>Foict</span></a>
       <p>Finding Opportunities in Changing Times. We create the power of unfair advantage in business for owner-led companies across India.</p>
     </div>
-    <div><h4>Explore</h4><ul><li><a href="solutions.html">Solutions</a></li><li><a href="programme.html">90-Day Programme</a></li><li><a href="about.html">About and results</a></li><li><a href="faq.html">FAQ</a></li><li><a href="eligibility.html">Check eligibility</a></li></ul></div>
-    <div><h4>Contact</h4><ul id="contactList"></ul></div>
-    <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="refund-policy.html">Refund policy</a></li></ul></div>
+    <div><p class="fh">Explore</p><ul><li><a href="solutions.html">Solutions</a></li><li><a href="programme.html">90-Day Programme</a></li><li><a href="about.html">About and results</a></li><li><a href="faq.html">FAQ</a></li><li><a href="eligibility.html">Check eligibility</a></li></ul></div>
+    <div><p class="fh">Contact</p><ul id="contactList"></ul></div>
+    <div><p class="fh">Legal</p><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="refund-policy.html">Refund policy</a></li></ul></div>
   </div>
   <div class="base"><span>© <span data-year></span> FOICT. All rights reserved.</span><span>Website by <a href="https://ampexweb.com" rel="noopener">AmpexWeb</a></span></div>
 </footer>
@@ -128,7 +129,7 @@ _r = random.Random(7)
 STARS = "".join(f'<circle class="twk" style="animation-delay:{_r.random()*3:.2f}s" cx="{_r.randint(10,590)}" cy="{_r.randint(10,150)}" r="{_r.choice([1,1.2,1.6])}" fill="#fff"/>' for _ in range(42))
 WAVE = "".join(f"Q{x+30},{-6} {x+60},0 T{x+120},0 " for x in range(0, 960, 120))
 
-SHIP_SCENE = f"""<figure class="scene" role="img" aria-label="Animated scene: a ship at night unseen until a lighthouse beam sweeps across and lights it up">
+SHIP_SCENE = f"""<div class="scene" role="img" aria-label="Animated scene: a ship at night unseen until a lighthouse beam sweeps across and lights it up">
 <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
 <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061a16"/><stop offset="1" stop-color="#12392f"/></linearGradient>
 <linearGradient id="beam1" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#c6e35b" stop-opacity=".75"/><stop offset="1" stop-color="#c6e35b" stop-opacity="0"/></linearGradient>
@@ -149,12 +150,12 @@ SHIP_SCENE = f"""<figure class="scene" role="img" aria-label="Animated scene: a 
 <g class="waves"><path d="M0 0 {WAVE}" transform="translate(0 270)" fill="none" stroke="#7d9b8f" stroke-width="2" opacity=".5"/></g>
 <g class="waves b"><path d="M0 0 {WAVE}" transform="translate(-60 300)" fill="none" stroke="#7d9b8f" stroke-width="2" opacity=".35"/></g>
 <g class="waves"><path d="M0 0 {WAVE}" transform="translate(-30 332)" fill="none" stroke="#7d9b8f" stroke-width="2" opacity=".25"/></g>
-</svg><figcaption>Visibility turns the light on</figcaption></figure>"""
+</svg><span class="cap" aria-hidden="true">Visibility turns the light on</span></div>"""
 
 def _part(dx, dy, delay, body):
     return f'<g class="part" style="--dx:{dx}px;--dy:{dy}px;animation-delay:{delay}s">{body}</g>'
 
-BUILD_SCENE = f"""<figure class="scene" role="img" aria-label="Animated scene: an aeroplane in flight while its wings, engines, tail and landing gear are fitted piece by piece">
+BUILD_SCENE = f"""<div class="scene" role="img" aria-label="Animated scene: an aeroplane in flight while its wings, engines, tail and landing gear are fitted piece by piece">
 <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
 <defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12392f"/><stop offset="1" stop-color="#1b4a3e"/></linearGradient></defs>
 <rect width="600" height="360" fill="url(#sky2)"/>
@@ -173,9 +174,9 @@ BUILD_SCENE = f"""<figure class="scene" role="img" aria-label="Animated scene: a
 {_part(0,140,3,'<path d="M30 20 v18 M24 40 h12 M-80 20 v18 M-86 40 h12" stroke="#ff7a5c" stroke-width="4" stroke-linecap="round"/>')}
 </g></g>
 <g opacity=".5">{"".join(f'<line class="trailm" x1="{40-i*6}" x2="{120-i*6}" y1="{172+i*8}" y2="{172+i*8}" stroke="#c6e35b" stroke-width="2"/>' for i in range(3))}</g>
-</svg><figcaption>Fitting parts without landing</figcaption></figure>"""
+</svg><span class="cap" aria-hidden="true">Fitting parts without landing</span></div>"""
 
-SCALE_SCENE = f"""<figure class="scene" role="img" aria-label="Animated scene: a small aircraft growing into a large airliner">
+SCALE_SCENE = f"""<div class="scene" role="img" aria-label="Animated scene: a small aircraft growing into a large airliner">
 <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid meet">
 <rect width="600" height="360" fill="#0b2b25"/>
 {"".join(f'<line x1="0" x2="600" y1="{y}" y2="{y}" stroke="#ffffff0d"/>' for y in range(40,360,40))}
@@ -187,7 +188,7 @@ SCALE_SCENE = f"""<figure class="scene" role="img" aria-label="Animated scene: a
 <rect x="-74" y="-100" width="46" height="18" rx="9" fill="#c6e35b"/><rect x="-74" y="82" width="46" height="18" rx="9" fill="#c6e35b"/>
 {"".join(f'<circle cx="{-140+i*30}" cy="-2" r="4" fill="#7d9b8f"/>' for i in range(10))}
 <path d="M196 -8 Q218 -6 222 0 L196 0Z" fill="#0b2b25"/></g></g>
-</svg><figcaption>Small aircraft to airliner</figcaption></figure>"""
+</svg><span class="cap" aria-hidden="true">Small aircraft to airliner</span></div>"""
 
 PAGES = {}
 

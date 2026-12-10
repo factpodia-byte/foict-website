@@ -28,6 +28,8 @@ Built by AmpexWeb. A static, multi-page site with no framework and no build serv
 
 ## Go-live checklist
 
+0. **Remove the noindex header.** `vercel.json` currently sends `X-Robots-Tag: noindex, nofollow` so Google ignores the unfinished site. Delete that one header entry on launch day, then submit `sitemap.xml` in Search Console.
+
 1. **Fill CONFIG** at the top of `assets/site.js`: phone, WhatsApp, email, address, Razorpay link, booking link, LinkedIn.
 2. **Lead backend**: follow the steps at the top of `apps-script/Code.gs`, then paste the web-app URL into `CONFIG.endpoint`. Test one submission and confirm the row and email arrive.
 3. **Domain**: set `DOMAIN` in `build.py` to FOICT's real domain, run `python3 build.py` (updates canonical URLs, sitemap, social tags).
@@ -52,6 +54,21 @@ Built by AmpexWeb. A static, multi-page site with no framework and no build serv
 | AI-search readiness | llms.txt, Service/Offer, FAQ and Breadcrumb schema | n/a |
 | Floating WhatsApp and call dock | Appears automatically once CONFIG has numbers | Hidden |
 | Reduced-motion support | All motion stops for users who ask their OS for less motion | n/a |
+
+## Analytics
+
+Free, cookie-free Cloudflare Web Analytics: create a site at dash.cloudflare.com > Web Analytics, copy the token into `CONFIG.cfAnalytics` in `assets/site.js`. Nothing loads until the token is set.
+
+## Audit (Lighthouse, mobile, before launch)
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Home | 95 | 100 | 100 | 100 |
+| Solutions | 95 | 100 | 100 | 100 |
+| Programme | 95 | 100 | 100 | 100 |
+| Eligibility | 92 | 100 | 100 | 100 |
+
+Measured on an uncompressed local server; Vercel adds compression and caching. Fonts are self-hosted (`assets/fonts/`), so no requests go to Google.
 
 ## Security notes
 

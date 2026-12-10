@@ -10,8 +10,17 @@ const CONFIG = {
   endpoint: "",   // Google Apps Script web-app URL (see apps-script/Code.gs)
   payLink: "",    // Razorpay payment link for the ₹499 assessment fee
   bookLink: "",   // Cal.com or Google Calendar booking page for the 30-minute call
-  linkedin: ""    // company LinkedIn page URL
+  linkedin: "",   // company LinkedIn page URL
+  cfAnalytics: "" // Cloudflare Web Analytics token (free, no cookies): dash.cloudflare.com > Web Analytics > Add site
 };
+
+/* privacy-friendly analytics, loads only once a token is set */
+if (CONFIG.cfAnalytics) {
+  const a = document.createElement("script");
+  a.defer = true; a.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  a.setAttribute("data-cf-beacon", JSON.stringify({ token: CONFIG.cfAnalytics }));
+  document.head.append(a);
+}
 
 const $ = id => document.getElementById(id);
 const REDUCED = false; /* illustration loops play on every device, incl. reduced-motion phones (client request) */
