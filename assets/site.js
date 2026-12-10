@@ -199,7 +199,7 @@ if (form) {
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (busy) return;
-    if ($("website").value || Date.now() - started < 3000) return; /* bot traps */
+    if ($("website").value) return; /* honeypot: bots fill hidden field */
     const t = form.querySelector("input[name=turnover]:checked");
     const d = { turnover: t ? t.value : "", name: val("name"), business: val("biz"), role: val("role"), phone: val("phone").replace(/[\s-]/g, ""), email: val("email"), industry: val("ind"), city: val("city"), team: val("team"), challenge: val("chal") };
     let ok = true, first = null;
@@ -215,6 +215,7 @@ if (form) {
     need("consent", $("consent").checked, "Please agree so we can contact you.");
     if (!ok) { const f = first === "turnover" ? form.querySelector("input[name=turnover]") : $(first); f && f.focus(); return; }
 
+    if (Date.now() - started < 1500) { msg.className = "no"; msg.textContent = "One moment, then press Send again."; return; } /* too-fast bot trap */
     busy = true;
     const btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
     const qualifies = d.turnover !== "Below ₹10 crore";

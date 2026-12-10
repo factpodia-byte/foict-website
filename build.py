@@ -402,7 +402,7 @@ PAGES["eligibility.html"] = ("Check eligibility",
     </div>
     <div class="f"><label for="chal">What growth or profit challenge should we review?</label><textarea id="chal" maxlength="1200"></textarea><div class="err" id="e-chal"></div></div>
     <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="consent"><input type="checkbox" id="consent"> I agree that FOICT may contact me about this application, as set out in the <a href="privacy.html">privacy policy</a>.</label>
+    <label class="consent"><input type="checkbox" id="consent"><span>I agree that FOICT may contact me about this application, as set out in the <a href="privacy.html">privacy policy</a>.</span></label>
     <div class="err" id="e-consent"></div>
     <button class="btn ink" type="submit" style="width:100%;margin-top:6px">Send my assessment</button>
     <p class="note">No payment is taken on this page. You'll get the payment and booking links after we receive your assessment.</p>
@@ -426,14 +426,15 @@ FAQS = [
   ("How much of my team's time does it take?", "Expect a weekly scorecard review with your managers plus training sessions in Phase 3. Exact time is agreed at scope sign-off."),
   ("Do you work outside my city?", "Yes. Reviews can run online, with on-site sessions where they add value.")]),
 ]
+SLUG = {"The guarantee": "guarantee", "Fit and fees": "fees", "How it works": "process"}
 qa = ""
 for sec, items in FAQS:
-    qa += f'<h3 id="{sec.split()[0].lower()}">{sec}</h3>' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items)
+    qa += f'<h3 id="{SLUG[sec]}">{sec}</h3>' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items)
 FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, its in FAQS for q, a in its]}
 PAGES["faq.html"] = ("FAQ",
  "Answers about FOICT's results guarantee, eligibility, the ₹499 assessment fee, refunds and how the 90-Day Programme runs.",
  phero("FAQ", "Questions owners ask first.", "Straight answers on the guarantee, fees and how the work runs. Anything else, ask us on the discovery call.") +
- f'<section class="band"><div class="wrap faq"><nav class="faqnav" aria-label="FAQ sections">' + "".join(f'<a href="#{s.split()[0].lower()}">{s}</a>' for s, _ in FAQS) + f'</nav><div>{qa}</div></div></section><script type="application/ld+json">{json.dumps(FAQ_LD, ensure_ascii=False)}</script>' + CTA)
+ f'<section class="band"><div class="wrap faq"><nav class="faqnav" aria-label="FAQ sections">' + "".join(f'<a href="#{SLUG[s]}">{s}</a>' for s, _ in FAQS) + f'</nav><div>{qa}</div></div></section><script type="application/ld+json">{json.dumps(FAQ_LD, ensure_ascii=False)}</script>' + CTA)
 
 # ---------------- CONTACT ----------------
 PAGES["contact.html"] = ("Contact",
