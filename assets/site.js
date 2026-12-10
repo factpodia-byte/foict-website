@@ -151,6 +151,14 @@ if (CONFIG.whatsapp || CONFIG.phone) {
   document.body.append(dock);
 }
 
+/* sticky mobile CTA, appears after the hero, hidden on the form itself */
+if (!document.getElementById("form")) {
+  const m = el("a", "Check eligibility", { className: "mcta", href: "eligibility.html" });
+  document.body.append(m);
+  const onScroll = () => m.classList.toggle("show", scrollY > 520 && innerHeight + scrollY < document.body.scrollHeight - 300);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+}
+
 /* growth readiness diagnostic */
 const dg = $("diag");
 if (dg) {

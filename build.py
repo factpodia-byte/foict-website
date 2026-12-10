@@ -199,7 +199,7 @@ PAGES["index.html"] = ("FOICT | Growth consultancy for ₹10 crore+ businesses",
   <div>
     <h1>We create the power of <span class="accent">unfair advantage</span> in business</h1>
     <p class="lead">You built a ₹10 crore company on your own judgement. Getting to ₹100 crore takes a team that can make those calls without you. That's the part we fix, in 90 days, with numbers you can check every week.</p>
-    <div class="ctas"><a class="btn pri" href="eligibility.html">Check eligibility</a><a class="btn ghost" href="programme.html">How the 90 days work</a></div>
+    <div class="ctas"><a class="btn pri" href="eligibility.html">Check eligibility</a><a class="btn ghost" href="diagnostic.html">Take the free growth check</a></div>
     <p class="facts"><span><b>₹10 crore+</b> turnover</span><span><b data-n="90" data-s=" days">90 days</b> to measurable change</span><span><b data-n="150" data-s="+">150+</b> business frameworks</span></p>
   </div>
   <div class="climb" role="img" aria-label="Flight plan from a Day 1 baseline through Assess, Prioritise and Implement to a Day 90 review"><svg id="climb"></svg></div>
@@ -246,10 +246,60 @@ PAGES["index.html"] = ("FOICT | Growth consultancy for ₹10 crore+ businesses",
   {SCALE_SCENE}
 </div></section>
 
-<section class="band"><div class="wrap grid2">
-  <div><h2>What gets measured delivers results</h2><p class="lead">We use three working tools. Your own managers own them, and they keep using them after we've gone.</p><div class="ctas"><a class="btn ink" href="programme.html">See how the 90 days run</a></div></div>
-  {TOOLS}
+<section class="band"><div class="wrap grid2 center">
+  <div>
+    <h2>What gets measured delivers results</h2>
+    <p class="lead">Everything we do runs on one simple model. Three working tools, each owned by one of your managers, all checked in a single weekly review against your Day 1 numbers.</p>
+    <ul class="mlist">
+      <li><b>People.</b> The ABC talent map shows who carries the business, who can grow and who is holding it back.</li>
+      <li><b>Skills.</b> A skills action plan closes the specific gaps your next stage needs, each with a named owner.</li>
+      <li><b>Measurement.</b> The 360° scorecard gives every outcome one owner and one weekly number.</li>
+    </ul>
+    <div class="ctas"><a class="btn ink" href="programme.html">See how the 90 days run</a></div>
+  </div>
+  <div class="model" role="img" aria-label="The FOICT 90-Day Promise: ABC talent map, skills plan and 360 degree scorecard around a weekly review">
+<svg viewBox="0 0 400 400">
+<circle cx="200" cy="200" r="182" fill="none" stroke="#c6e35b" stroke-width="2" stroke-dasharray="4 10" class="spin"/>
+<path d="M200 40 A160 160 0 0 1 338.6 280 L268.3 240 A80 80 0 0 0 200 120Z" fill="#0b2b25"/>
+<path d="M338.6 280 A160 160 0 0 1 61.4 280 L131.7 240 A80 80 0 0 0 268.3 240Z" fill="#12392f"/>
+<path d="M61.4 280 A160 160 0 0 1 200 40 L200 120 A80 80 0 0 0 131.7 240Z" fill="#1b4a3e"/>
+<g stroke="#fbfaf5" stroke-width="4"><line x1="200" y1="40" x2="200" y2="120"/><line x1="338.6" y1="280" x2="268.3" y2="240"/><line x1="61.4" y1="280" x2="131.7" y2="240"/></g>
+<circle cx="200" cy="200" r="74" fill="#c6e35b"/>
+<text x="200" y="192" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="22" fill="#0b2b25">90-Day</text>
+<text x="200" y="218" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="22" fill="#0b2b25">Promise</text>
+<g font-family="Inter, sans-serif" font-weight="700" fill="#fff" text-anchor="middle">
+<text x="306" y="134" font-size="17">People</text><text x="306" y="154" font-size="13" font-weight="500" fill="#c6e35b">ABC map</text>
+<text x="200" y="322" font-size="17">Measurement</text><text x="200" y="342" font-size="13" font-weight="500" fill="#c6e35b">360° scorecard</text>
+<text x="94" y="134" font-size="17">Skills</text><text x="94" y="154" font-size="13" font-weight="500" fill="#c6e35b">Action plan</text>
+</g>
+</svg></div>
 </div></section>
+
+<section class="band sage"><div class="wrap">
+  <div class="sec-head"><h2>Not a coach. Not a typical consultant.</h2><p class="lead">Owners usually ask how we're different. This is the honest answer.</p></div>
+  <p class="swipe">Swipe the table to compare →</p><div class="scroll"><table class="cmp">
+    <thead><tr><th><span class="sr">Compare</span></th><th>Typical consultant</th><th>Business coach</th><th class="us">FOICT</th></tr></thead>
+    <tbody>
+      <tr><th>How you pay</th><td>By the day or by the project</td><td>Monthly retainer or programme fee</td><td class="us">Fee tied to outcomes agreed on Day 1</td></tr>
+      <tr><th>What you get</th><td>A report and recommendations</td><td>Advice, frameworks and accountability</td><td class="us">Three working tools your managers run</td></tr>
+      <tr><th>Who does the work</th><td>Their team, then they leave</td><td>You, with guidance</td><td class="us">Your managers, with us beside them every week</td></tr>
+      <tr><th>How progress is judged</th><td>The report is delivered</td><td>Your own sense of progress</td><td class="us">The same numbers every week, against Day 1</td></tr>
+      <tr><th>If it isn't working</th><td>Fees already spent</td><td>Usually locked in</td><td class="us">Full refund in the first 15 days</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">General comparison of common engagement models, not of any named firm.</p>
+</div></section>
+
+<section class="band"><div class="wrap founder-note">
+  <div class="ph-img">Founder photo pending</div>
+  <div>
+    <h2>Why FOICT charges for results</h2>
+    <p class="lead">A short note from the founder: why FOICT was set up, the kind of businesses it works with, and why the fee depends on your numbers moving.</p>
+    <p style="margin-top:14px"><span class="pend">Awaiting founder's note, name and photo from FOICT</span></p>
+    <div class="ctas"><a class="btn line" href="about.html">About FOICT</a></div>
+  </div>
+</div></section>
+
 
 <section class="band dark"><div class="wrap">
   <div class="sec-head"><h2>What the 90 days look like</h2><p class="lead">On Day 1 we write down where you are. Every week after that, we check the same numbers together. No surprises on Day 90.</p></div>
@@ -371,9 +421,15 @@ PAGES["about.html"] = ("About and results",
 <section class="band sage" id="results"><div class="wrap">
   <div class="sec-head"><h2>Results from real engagements</h2><p class="lead">Each case shows the Day 1 baseline, the Day 90 result and the owner's own words.</p></div>
   <div class="grid3">
-    <div class="case"><b>+__%</b><p>Case study 1: industry, turnover band, KPI moved in 90 days.</p><p><span class="pend">Pending client data</span></p></div>
-    <div class="case"><b>+__%</b><p>Case study 2: before and after, with the owner's quote.</p><p><span class="pend">Pending client data</span></p></div>
-    <div class="case"><b>__ weeks</b><p>Case study 3: time to the first measurable result.</p><p><span class="pend">Pending client data</span></p></div>
+    <article class="case"><p class="kick">Case study 1</p><h3>Client name, industry, turnover band</h3>
+      <dl><dt>Before</dt><dd>Where the business was on Day 1</dd><dt>What changed</dt><dd>The roles, skills and measures we put in</dd><dt>After 90 days</dt><dd>The KPI that moved, with the number</dd><dt>In the owner's words</dt><dd>One honest sentence</dd></dl>
+      <p><span class="pend">Pending client data and permission</span></p></article>
+    <article class="case"><p class="kick">Case study 2</p><h3>Client name, industry, turnover band</h3>
+      <dl><dt>Before</dt><dd>Where the business was on Day 1</dd><dt>What changed</dt><dd>The roles, skills and measures we put in</dd><dt>After 90 days</dt><dd>The KPI that moved, with the number</dd><dt>In the owner's words</dt><dd>One honest sentence</dd></dl>
+      <p><span class="pend">Pending client data and permission</span></p></article>
+    <article class="case"><p class="kick">Case study 3</p><h3>Client name, industry, turnover band</h3>
+      <dl><dt>Before</dt><dd>Where the business was on Day 1</dd><dt>What changed</dt><dd>The roles, skills and measures we put in</dd><dt>After 90 days</dt><dd>The KPI that moved, with the number</dd><dt>In the owner's words</dt><dd>One honest sentence</dd></dl>
+      <p><span class="pend">Pending client data and permission</span></p></article>
   </div>
 </div></section>
 """ + CTA)
