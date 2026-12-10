@@ -194,7 +194,7 @@ PAGES = {}
 
 # ---------------- HOME ----------------
 PAGES["index.html"] = ("FOICT | Growth consultancy for ₹10 crore+ businesses",
- "FOICT helps ₹10 crore+ owner-led businesses grow profit through a 90-day, results-measured programme: talent mapping, skill gap training and a 360° balanced scorecard.",
+ "Growth consultancy for ₹10 crore+ owner-led businesses. A 90-day, results-backed programme: talent mapping, skills training and a weekly scorecard.",
  f"""<section class="hero band"><div class="wrap">
   <div>
     <h1>We create the power of <span class="accent">unfair advantage</span> in business</h1>
@@ -306,15 +306,28 @@ PAGES["index.html"] = ("FOICT | Growth consultancy for ₹10 crore+ businesses",
   {PHASES.format(a="", b="", c="", d="")}
 </div></section>
 
-<section class="band sage"><div class="wrap note">
-  <h2>Before you apply</h2>
-  <p>We charge for results, so we're careful about who we take on. We work with a small number of owners at a time, and we'll tell you on the first call if we don't think we can move your numbers.</p>
-  <p>Starting costs ₹499 for the assessment, refunded in full if we don't accept you. If the programme isn't working for you in the first 15 days, you get your money back.</p>
+<section class="band dark"><div class="wrap promise">
+  <div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="sealc" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+    <circle cx="100" cy="100" r="96" fill="#c6e35b"/><circle cx="100" cy="100" r="86" fill="none" stroke="#0b2b25" stroke-width="2" stroke-dasharray="3 5"/>
+    <text font-family="Inter, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#0b2b25"><textPath href="#sealc">RESULTS-BACKED · AGREED ON DAY 1 · MEASURED WEEKLY · </textPath></text>
+    <text x="100" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="34" fill="#0b2b25">90</text>
+    <text x="100" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#0b2b25">DAY PROMISE</text></svg></div>
+  <div>
+    <h2>Our fee is on the line, not just our advice</h2>
+    <p class="lead">Growth advisors rarely tie what they charge to what actually changes in your business. We do, and we put it in writing before we start.</p>
+    <ol class="pledge">
+      <li><span><b>On Day 1</b> we agree which numbers should move, and record where they are today.</span></li>
+      <li><span><b>Every week</b> your managers and ours review those same numbers. No moving goalposts.</span></li>
+      <li><span><b>In the first 15 days</b>, if it isn't working for you, you get a full refund.</span></li>
+    </ol>
+    <p style="margin-top:16px"><span class="pend">Exact remedy if agreed outcomes are missed at Day 90: awaiting FOICT's terms</span></p>
+    <p class="small">Because we stake our fee, we take on a small number of owners at a time and will tell you on the first call if we don't think we can move your numbers. The ₹499 assessment is refunded in full if we don't accept you.</p>
+  </div>
 </div></section>
 """ + CTA)
 
 # ---------------- SOLUTIONS ----------------
-PAGES["solutions.html"] = ("Solutions",
+PAGES["solutions.html"] = ("Growth consulting for ₹10–100 crore businesses",
  "Brand visibility, building an enterprise and upgrading to scale: how FOICT solves the three growth walls ₹10–100 crore businesses hit.",
  phero("Solutions", "Where growth gets stuck, and what we do about it", "Most businesses between ₹10 crore and ₹100 crore hit at least one of these. Usually it shows up as a people problem long before it shows up in the P&L.",
        None) + f"""
@@ -363,7 +376,7 @@ PAGES["solutions.html"] = ("Solutions",
 """ + CTA)
 
 # ---------------- PROGRAMME ----------------
-PAGES["programme.html"] = ("90-Day Programme",
+PAGES["programme.html"] = ("90-Day Programme: talent, skills and scorecard",
  "FOICT's 90-Day Promise: assess, prioritise, implement and review, with an ABC talent map, skills action plan and 360° balanced scorecard tracked weekly.",
  phero("90-Day Programme", "What actually changes between Day 1 and Day 90", "We write down where you are on Day 1. Then every week, your managers and ours look at the same numbers. By Day 90 you can see exactly what moved.",
        [("90", "days, four phases"), ("3", "working tools you keep"), ("Weekly", "progress reviews")]) + f"""
@@ -404,7 +417,7 @@ PAGES["programme.html"] = ("90-Day Programme",
 """ + CTA)
 
 # ---------------- ABOUT ----------------
-PAGES["about.html"] = ("About and results",
+PAGES["about.html"] = ("About FOICT and client results",
  "About FOICT, Finding Opportunities in Changing Times: who we are, how we work and results from client engagements.",
  phero("About", "Finding opportunities in changing times", "We work with a handful of owner-led businesses at a time. That's deliberate: when our fee depends on your results, we can't spread ourselves thin.") + """
 <section class="band"><div class="wrap grid2">
@@ -490,20 +503,22 @@ FAQS = [
  ("How it works", [
   ("Will you run my sales team?", "No. You stay responsible for sales and production. We build the people, skills and measurement that make your sales and operations perform."),
   ("How much of my team's time does it take?", "Expect a weekly scorecard review with your managers plus training sessions in Phase 3. Exact time is agreed at scope sign-off."),
-  ("Do you work outside my city?", "Yes. Reviews can run online, with on-site sessions where they add value.")]),
+  ("Do you work outside my city?", "Yes. Reviews can run online, with on-site sessions where they add value."),
+  ("When will I see results?", "You see your own baseline in the first week and your scorecard moving every week after that. The Day 90 review compares every agreed number with Day 1, so you judge the result on facts, not on our word."),
+  ("What happens after Day 90?", "You keep all three tools and a plan for the next 90 days. Whether we carry on working together is entirely your decision.")]),
 ]
 SLUG = {"The guarantee": "guarantee", "Fit and fees": "fees", "How it works": "process"}
 qa = ""
 for sec, items in FAQS:
     qa += f'<h3 id="{SLUG[sec]}">{sec}</h3>' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items)
 FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, its in FAQS for q, a in its]}
-PAGES["faq.html"] = ("FAQ",
+PAGES["faq.html"] = ("FAQ: results-backed growth consulting",
  "Answers about FOICT's results guarantee, eligibility, the ₹499 assessment fee, refunds and how the 90-Day Programme runs.",
  phero("FAQ", "Questions we get on almost every call", "If yours isn't here, ask it on the discovery call. We'd rather you ask than guess.") +
  f'<section class="band"><div class="wrap faq"><nav class="faqnav" aria-label="FAQ sections">' + "".join(f'<a href="#{SLUG[s]}">{s}</a>' for s, _ in FAQS) + f'</nav><div>{qa}</div></div></section><script type="application/ld+json">{json.dumps(FAQ_LD, ensure_ascii=False)}</script>' + CTA)
 
 # ---------------- CONTACT ----------------
-PAGES["contact.html"] = ("Contact",
+PAGES["contact.html"] = ("Contact FOICT",
  "Contact FOICT. Start with the eligibility check, or reach us by phone, WhatsApp or email.",
  phero("Contact", "Talk to FOICT", "The fastest route is the eligibility check: it gets your details to us and books a discovery call. We reply within one working day.") + """
 <section class="band"><div class="wrap">
@@ -524,7 +539,7 @@ LEGAL = {
 <h2>How long we keep it</h2><p>We keep enquiry data for up to 24 months after our last contact, unless you become a client, in which case contract records are kept as the law requires.</p>
 <h2>Your rights</h2><p>You can ask to see, correct or delete your data, or withdraw consent, by emailing us. We will respond within 30 days.</p>
 <h2>Cookies</h2><p>This website uses no tracking cookies. Fonts are loaded from Google Fonts.</p>"""),
- "terms.html": ("Terms of use", "Terms governing use of the FOICT website.", """
+ "terms.html": ("Terms of use", "Terms for using the FOICT website, including how applications and the results guarantee work.", """
 <p class="upd">Last updated: {d}</p>
 <h2>Use of this website</h2><p>The content on this website is general information about FOICT's services. It is not professional advice for your specific situation.</p>
 <h2>Results and guarantee</h2><p>Any guarantee applies only under the written engagement agreement signed between FOICT and the client, which sets out the agreed outcomes, how they are measured and the remedy if they are not met. Nothing on this website creates a guarantee by itself.</p>
