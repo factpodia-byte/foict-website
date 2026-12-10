@@ -209,8 +209,8 @@ textarea{min-height:120px;resize:vertical}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px)}
-.faq h3{font-size:24px;margin:28px 0 6px}
-.faq h3:first-child{margin-top:0}
+.faq h3,.faq .fq{font-size:24px;margin:28px 0 6px}
+.faq h3:first-child,.faq .fq:first-child{margin-top:0}
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;font-size:17px;min-height:56px;display:flex;align-items:center;list-style:none;justify-content:space-between;gap:12px;padding:6px 0}

@@ -510,7 +510,7 @@ FAQS = [
 SLUG = {"The guarantee": "guarantee", "Fit and fees": "fees", "How it works": "process"}
 qa = ""
 for sec, items in FAQS:
-    qa += f'<h3 id="{SLUG[sec]}">{sec}</h3>' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items)
+    qa += f'<h2 class="fq" id="{SLUG[sec]}">{sec}</h2>' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items)
 FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for _, its in FAQS for q, a in its]}
 PAGES["faq.html"] = ("FAQ: results-backed growth consulting",
  "Answers about FOICT's results guarantee, eligibility, the ₹499 assessment fee, refunds and how the 90-Day Programme runs.",
