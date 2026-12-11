@@ -3,8 +3,8 @@
  "short_name": "FOICT",
  "start_url": "index.html",
  "display": "standalone",
- "background_color": "#0b2b25",
- "theme_color": "#0b2b25",
+ "background_color": "#16132e",
+ "theme_color": "#16132e",
  "icons": [
   {
    "src": "assets/logo.svg",

@@ -93,25 +93,25 @@ if (s) {
     let g = "";
     for (let k = 0; k < 5; k++) { const y = T + (B - T) * k / 4; g += `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#ffffff12"/>`; }
     g += `<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#ffffff55" stroke-dasharray="4 5"/>`;
-    g += `<text x="${L}" y="${B + 26}" fill="#b9cdc5" font-size="13">Baseline recorded on Day 1</text>`;
+    g += `<text x="${L}" y="${B + 26}" fill="#b5afd8" font-size="13">Baseline recorded on Day 1</text>`;
     g += `<path d="${path} L${R},${B} L${L},${B} Z" fill="url(#fillG)"/>`;
-    g += `<path class="trail" d="${path}" fill="none" stroke="#c6e35b" stroke-width="4" stroke-linecap="round"/>`;
+    g += `<path class="trail" d="${path}" fill="none" stroke="url(#specG)" stroke-width="4.5" stroke-linecap="round"/>`;
     pts.forEach((p, i) => {
-      g += `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#0b2b25" stroke="#c6e35b" stroke-width="3"/>`;
+      g += `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#16132e" stroke="#f89003" stroke-width="3"/>`;
       const anchor = i === 0 ? "start" : i === 3 ? "end" : "middle";
-      g += `<text x="${i === 3 ? p[0] - 18 : p[0]}" y="${i === 3 ? p[1] + 5 : p[1] - 18}" text-anchor="${anchor}" fill="#fff" font-size="14" font-weight="600" style="paint-order:stroke;stroke:#12392f;stroke-width:4px">${names[i]}</text>`;
+      g += `<text x="${i === 3 ? p[0] - 18 : p[0]}" y="${i === 3 ? p[1] + 5 : p[1] - 18}" text-anchor="${anchor}" fill="#fff" font-size="14" font-weight="600" style="paint-order:stroke;stroke:#221d45;stroke-width:4px">${names[i]}</text>`;
     });
     const [px, py] = pts[3];
-    const PLANE = `<path d="M-18 -2 L12 -6 L18 -3 L12 0 L-18 4 Z" fill="#fff"/><path d="M-4 -4 L-10 -16 L-5 -16 L4 -4 Z M-4 2 L-10 14 L-5 14 L4 2 Z" fill="#dfe9e4"/><path d="M-16 -2 L-20 -8 L-16 -8 L-12 -2Z" fill="#dfe9e4"/>`;
+    const PLANE = `<path d="M-18 -2 L12 -6 L18 -3 L12 0 L-18 4 Z" fill="#fff"/><path d="M-4 -4 L-10 -16 L-5 -16 L4 -4 Z M-4 2 L-10 14 L-5 14 L4 2 Z" fill="#dcd8f2"/><path d="M-16 -2 L-20 -8 L-16 -8 L-12 -2Z" fill="#dcd8f2"/>`;
     if (REDUCED) g += `<g transform="translate(${px - 6},${py - 44}) rotate(-28)">${PLANE}</g>`;
     else {
-      g += `<circle cx="${px}" cy="${py}" r="8" fill="none" stroke="#c6e35b" stroke-width="2"><animate attributeName="r" values="8;24" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/></circle>`;
+      g += `<circle cx="${px}" cy="${py}" r="8" fill="none" stroke="#f89003" stroke-width="2"><animate attributeName="r" values="8;24" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/></circle>`;
       g += `<path id="flight" d="${path}" fill="none" stroke="none"/>`;
-      [0, 1.4, 2.8].forEach(b => { g += `<circle r="4" fill="#c6e35b" opacity=".85"><animateMotion dur="4.2s" begin="${b}s" repeatCount="indefinite"><mpath href="#flight"/></animateMotion><animate attributeName="opacity" values="0;.9;.9;0" dur="4.2s" begin="${b}s" repeatCount="indefinite"/></circle>`; });
+      [0, 1.4, 2.8].forEach(b => { g += `<circle r="4" fill="#f89003" opacity=".85"><animateMotion dur="4.2s" begin="${b}s" repeatCount="indefinite"><mpath href="#flight"/></animateMotion><animate attributeName="opacity" values="0;.9;.9;0" dur="4.2s" begin="${b}s" repeatCount="indefinite"/></circle>`; });
       g += `<g><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="spline" keySplines=".45 0 .35 1;0 0 1 1"><mpath href="#flight"/></animateMotion><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.74;.82;1" dur="7s" repeatCount="indefinite"/><g transform="translate(0,-14)">${PLANE}</g></g>`;
     }
-    g += `<text x="${L}" y="40" fill="#c6e35b" font-size="13" font-weight="600">Agreed KPIs, tracked weekly</text>`;
-    s.innerHTML = `<defs><linearGradient id="fillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6e35b" stop-opacity=".28"/><stop offset="1" stop-color="#c6e35b" stop-opacity="0"/></linearGradient></defs>${g}`;
+    g += `<text x="${L}" y="40" fill="#f89003" font-size="13" font-weight="600">Agreed KPIs, tracked weekly</text>`;
+    s.innerHTML = `<defs><linearGradient id="specG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#56c150"/><stop offset=".3" stop-color="#f89003"/><stop offset=".55" stop-color="#f51823"/><stop offset=".78" stop-color="#01c3fe"/><stop offset="1" stop-color="#9701f9"/></linearGradient><linearGradient id="fillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f89003" stop-opacity=".28"/><stop offset="1" stop-color="#f89003" stop-opacity="0"/></linearGradient></defs>${g}`;
     const tr = s.querySelector(".trail");
     if (tr && !s.dataset.done) {
       const len = tr.getTotalLength(); tr.style.strokeDasharray = len; tr.style.strokeDashoffset = len;
@@ -128,16 +128,16 @@ if (pl) {
     const W = pl.clientWidth, H = pl.clientHeight; if (!W || !H) return;
     const cx = W / 2, cy = H / 2, k = Math.min(W / 520, H / 320);
     const P = (x, y) => `${cx + x * k},${cy + y * k}`;
-    let g = `<path d="M${P(-220, 0)} Q${P(-230, -22)} ${P(-190, -24)} L${P(200, -20)} Q${P(250, -14)} ${P(255, 0)} Q${P(250, 14)} ${P(200, 20)} L${P(-190, 24)} Q${P(-230, 22)} ${P(-220, 0)}Z" fill="#fbfaf5"/>`;
-    g += `<path d="M${P(-30, -20)} L${P(-110, -140)} L${P(-70, -140)} L${P(60, -20)}Z M${P(-30, 20)} L${P(-110, 140)} L${P(-70, 140)} L${P(60, 20)}Z" fill="#dfe9e4"/>`;
-    g += `<path d="M${P(-190, -20)} L${P(-230, -70)} L${P(-205, -70)} L${P(-160, -20)}Z" fill="#dfe9e4"/>`;
-    g += `<rect x="${cx - 70 * k}" y="${cy - 98 * k}" width="${44 * k}" height="${18 * k}" rx="${9 * k}" fill="#c6e35b"/><rect x="${cx - 70 * k}" y="${cy + 80 * k}" width="${44 * k}" height="${18 * k}" rx="${9 * k}" fill="#c6e35b"/>`;
-    for (let i = 0; i < 9; i++) g += `<circle cx="${cx + (-130 + i * 30) * k}" cy="${cy}" r="${3.5 * k}" fill="#7d9b8f"/>`;
-    g += `<path d="M${P(214, -8)} Q${P(236, -6)} ${P(240, 0)} L${P(214, 0)}Z" fill="#0b2b25"/>`;
-    const tags = [[1, 214, -38], [2, -48, -126], [3, -120, -70], [4, 20, 52]];
+    let g = `<path d="M${P(-220, 0)} Q${P(-230, -22)} ${P(-190, -24)} L${P(200, -20)} Q${P(250, -14)} ${P(255, 0)} Q${P(250, 14)} ${P(200, 20)} L${P(-190, 24)} Q${P(-230, 22)} ${P(-220, 0)}Z" fill="#fcfbff"/>`;
+    g += `<path d="M${P(-30, -20)} L${P(-110, -140)} L${P(-70, -140)} L${P(60, -20)}Z M${P(-30, 20)} L${P(-110, 140)} L${P(-70, 140)} L${P(60, 20)}Z" fill="#dcd8f2"/>`;
+    g += `<path d="M${P(-190, -20)} L${P(-230, -70)} L${P(-205, -70)} L${P(-160, -20)}Z" fill="#dcd8f2"/>`;
+    g += `<rect x="${cx - 70 * k}" y="${cy - 98 * k}" width="${44 * k}" height="${18 * k}" rx="${9 * k}" fill="#f89003"/><rect x="${cx - 70 * k}" y="${cy + 80 * k}" width="${44 * k}" height="${18 * k}" rx="${9 * k}" fill="#f89003"/>`;
+    for (let i = 0; i < 9; i++) g += `<circle cx="${cx + (-130 + i * 30) * k}" cy="${cy}" r="${3.5 * k}" fill="#8e89b0"/>`;
+    g += `<path d="M${P(214, -8)} Q${P(236, -6)} ${P(240, 0)} L${P(214, 0)}Z" fill="#16132e"/>`;
+    const tags = [[1, 214, -38], [2, -50, -92], [3, -112, -128], [4, 34, 40]];
     g = `<g class="cloud b" opacity=".18"><ellipse cx="80" cy="${H * .22}" rx="60" ry="14" fill="#fff"/></g><g class="cloud" opacity=".14"><ellipse cx="200" cy="${H * .8}" rx="80" ry="16" fill="#fff"/></g>` + g;
-    for (let i = 0; i < 3; i++) g += `<line class="trailm" x1="${cx - 260 * k}" x2="${cx - 400 * k}" y1="${cy + (i - 1) * 8 * k}" y2="${cy + (i - 1) * 8 * k}" stroke="#c6e35b" stroke-width="2" opacity=".5"/>`;
-    tags.forEach(([n, x, y]) => { g += `<circle class="pulse" style="animation-delay:${n * .5}s" cx="${cx + x * k}" cy="${cy + y * k}" r="15" fill="#ff7a5c"/><text x="${cx + x * k}" y="${cy + y * k + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2b25">${n}</text>`; });
+    for (let i = 0; i < 3; i++) g += `<line class="trailm" x1="${cx - 260 * k}" x2="${cx - 400 * k}" y1="${cy + (i - 1) * 8 * k}" y2="${cy + (i - 1) * 8 * k}" stroke="#f89003" stroke-width="2" opacity=".5"/>`;
+    tags.forEach(([n, x, y]) => { g += `<circle class="pulse" style="animation-delay:${n * .5}s" cx="${cx + x * k}" cy="${cy + y * k}" r="15" fill="#e5141e"/><text x="${cx + x * k}" y="${cy + y * k + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#16132e">${n}</text>`; });
     pl.innerHTML = g;
   };
   const planeObs = new ResizeObserver(drawPlane); planeObs.observe(pl);
@@ -146,7 +146,7 @@ if (pl) {
 /* floating WhatsApp / call dock (appears once CONFIG has numbers) */
 if (CONFIG.whatsapp || CONFIG.phone) {
   const dock = el("div", "", { className: "dock" });
-  if (CONFIG.phone) dock.innerHTML += `<a href="tel:${CONFIG.phone.replace(/\s/g, "")}" aria-label="Call FOICT"><svg viewBox="0 0 24 24" fill="#c6e35b"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>`;
+  if (CONFIG.phone) dock.innerHTML += `<a href="tel:${CONFIG.phone.replace(/\s/g, "")}" aria-label="Call FOICT"><svg viewBox="0 0 24 24" fill="#f89003"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>`;
   if (CONFIG.whatsapp) dock.innerHTML += `<a class="wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi FOICT, I'd like to discuss growing my business.")}" rel="noopener" aria-label="Chat with FOICT on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.3-.7a11.6 11.6 0 0 1-4.6-4.1c-.3-.5-1.1-1.5-1.1-2.9s.7-2.1 1-2.4a1 1 0 0 1 .8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 3.9 3.4c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.4.1.1.1.7-.1 1.4z"/></svg></a>`;
   document.body.append(dock);
 }
@@ -201,6 +201,30 @@ if (dg) {
   tv.addEventListener("change", setGo); setGo();
   $("dReset").addEventListener("click", () => { dg.querySelectorAll("input[value='3']").forEach(r => r.checked = true); calc(); });
   calc();
+}
+
+/* 90-day phase explorer: slider + tabs stay in sync */
+const phx = $("phx");
+if (phx) {
+  const rng = $("phxRange"), tabs = phx.querySelectorAll("[role=tab]"), panes = phx.querySelectorAll(".phx-p");
+  const show = i => {
+    rng.value = i; rng.style.setProperty("--p", (i / 3 * 100) + "%");
+    tabs.forEach(t => t.setAttribute("aria-selected", String(+t.dataset.i === i)));
+    panes.forEach(p => p.hidden = +p.dataset.i !== i);
+  };
+  rng.addEventListener("input", () => show(+rng.value));
+  tabs.forEach(t => t.addEventListener("click", () => show(+t.dataset.i)));
+  phx.addEventListener("keydown", e => { if (!e.target.matches("[role=tab]")) return; const i = +rng.value; if (e.key === "ArrowRight") { show(Math.min(3, i + 1)); tabs[Math.min(3, i + 1)].focus(); } if (e.key === "ArrowLeft") { show(Math.max(0, i - 1)); tabs[Math.max(0, i - 1)].focus(); } });
+  show(0);
+}
+
+/* 95/5 revenue flow */
+const flow = $("flow");
+if (flow) {
+  const ft = flow.querySelectorAll("[role=tab]"), fp = flow.querySelectorAll(".flow-panel > div");
+  const pick = k => { ft.forEach(t => t.setAttribute("aria-selected", String(t.dataset.f === k))); fp.forEach(p => p.hidden = p.dataset.f !== k); flow.dataset.on = k; };
+  ft.forEach(t => t.addEventListener("click", () => pick(t.dataset.f)));
+  pick("m");
 }
 
 /* eligibility form */

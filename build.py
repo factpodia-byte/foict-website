@@ -6,15 +6,15 @@ OUT = pathlib.Path(__file__).parent  # site lives at repo root
 TODAY = datetime.date.today().isoformat()
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")  # cache-buster for CSS/JS
 
-NAV = [("solutions.html", "Solutions"), ("programme.html", "90-Day Programme"), ("diagnostic.html", "Growth check"), ("about.html", "About"), ("faq.html", "FAQ"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("solutions.html", "Solutions"), ("programme.html", "90-Day Promise"), ("about.html", "About"), ("faq.html", "FAQ"), ("contact.html", "Contact")]
 
-LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#c6e35b"/><path d="M8 29 L18 19 L23 24 L32 11" fill="none" stroke="#0b2b25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 11h6v6" fill="none" stroke="#0b2b25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#f89003"/><path d="M8 29 L18 19 L23 24 L32 11" fill="none" stroke="#16132e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 11h6v6" fill="none" stroke="#16132e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 ORG = {
     "@context": "https://schema.org", "@type": "ProfessionalService", "name": "FOICT",
     "alternateName": "Finding Opportunities in Changing Times",
     "description": "Growth consultancy for owner-led Indian businesses with ₹10 crore+ turnover: ABC talent segmentation, skill gap training and a 360° balanced scorecard in a 90-day programme.",
-    "url": DOMAIN + "/", "areaServed": "IN", "logo": DOMAIN + "/assets/logo.svg",
+    "url": DOMAIN + "/", "areaServed": "IN", "logo": DOMAIN + "/assets/foict-logo.png",
 }
 
 
@@ -36,17 +36,17 @@ def head(file, title, desc):
 <meta charset="utf-8">{'<base href="/">' if file == "404.html" else ""}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full}</title>
-<meta name="claude:search" content="FOICT growth consultancy website page: {title}. A multi-page site for a consultancy serving ₹10 crore+ Indian businesses, in deep green and lime with serif headlines.">
+<meta name="claude:search" content="FOICT growth consultancy website page: {title}. A multi-page site for a consultancy serving ₹10 crore+ Indian businesses, with the FOICT spectrum logo, deep indigo and orange, and serif headlines.">
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FOICT"><meta property="og:title" content="{full}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b2b25">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#16132e">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/favicon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
-<link rel="preload" href="assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v={VER}">
 <link rel="stylesheet" href="assets/style.css?v={VER}">
 <script type="application/ld+json">{json.dumps(ORG, ensure_ascii=False)}</script>{crumb_ld(file, title)}
@@ -61,27 +61,27 @@ def header(file):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == file else ""}>{t}</a>' for h, t in NAV)
     return f"""<header class="top">
   <div class="bar">
-    <a class="logo" href="index.html">{LOGO}<span>Foict<small>The SME growth consultancy</small></span></a>
+    <a class="logo" href="index.html"><img src="assets/foict-logo.webp" alt="FOICT" width="879" height="494"><span class="tag">We create the power of <b>unfair advantage</b> in business.</span></a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main">{links}<a class="btn pri" href="eligibility.html"{" aria-current=\"page\"" if file == "eligibility.html" else ""}>Check eligibility</a></nav>
+    <nav class="nav" id="nav" aria-label="Main">{links}<a class="btn pri" href="eligibility.html"{" aria-current=\"page\"" if file == "eligibility.html" else ""}>Eligibility</a></nav>
   </div>
 </header>
-<div class="strip">We charge for results, not hours. Outcomes are agreed and measured from Day 1. <a href="programme.html#guarantee">How it works</a></div>
+<div class="strip"><b>We charge for guaranteed results.</b> Therefore we strictly choose clients by their commitment to succeed. <a href="programme.html#guarantee">90-Day Promise</a></div>
 <main id="main">
 """
 
 
-CTA = """<section class="cta band tight"><div class="wrap"><div><h2>Think your business is ready for the next stage?</h2><p>The eligibility check takes about two minutes. If it looks like a fit, we'll call to set up a 30-minute conversation.</p></div><a class="btn ink" href="eligibility.html">Check eligibility</a></div></section>
+CTA = """<section class="cta band tight"><div class="wrap"><div><h2>Want to build a ₹100 crore business?</h2><p>If business growth and profitability are your challenges, talk to us. The eligibility check takes about two minutes.</p></div><a class="btn ink" href="eligibility.html">Check Eligibility</a></div></section>
 """
 
 FOOT = f"""</main>
 <footer class="foot">
   <div class="cols">
     <div class="about">
-      <a class="logo" href="index.html">{LOGO}<span>Foict</span></a>
+      <a class="flogo" href="index.html"><img src="assets/foict-logo.webp" alt="FOICT" width="879" height="494" loading="lazy"></a>
       <p>Finding Opportunities in Changing Times. We create the power of unfair advantage in business for owner-led companies across India.</p>
     </div>
-    <div><p class="fh">Explore</p><ul><li><a href="solutions.html">Solutions</a></li><li><a href="programme.html">90-Day Programme</a></li><li><a href="about.html">About and results</a></li><li><a href="faq.html">FAQ</a></li><li><a href="eligibility.html">Check eligibility</a></li></ul></div>
+    <div><p class="fh">Explore</p><ul><li><a href="solutions.html">Solutions</a></li><li><a href="programme.html">90-Day Promise</a></li><li><a href="diagnostic.html">Free growth check</a></li><li><a href="about.html">About and results</a></li><li><a href="faq.html">FAQ</a></li><li><a href="eligibility.html">Check eligibility</a></li></ul></div>
     <div><p class="fh">Contact</p><ul id="contactList"></ul></div>
     <div><p class="fh">Legal</p><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="refund-policy.html">Refund policy</a></li></ul></div>
   </div>
@@ -102,9 +102,9 @@ def phero(crumb, h1, lead, stats=None):
 
 
 ICONS = {
-    "ship": '<svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#0b2b25"/><path d="M10 36h36l-6 8H16z" fill="#c6e35b"/><path d="M28 12v22M28 14l10 16H28" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="44" cy="14" r="3" fill="#ff7a5c"/></svg>',
-    "plane": '<svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#0b2b25"/><path d="M8 30l22-6 16-12 2 4-12 14-6 14-4-2 2-10-16 2z" fill="#c6e35b"/><path d="M14 40h10M30 44h12" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3"/></svg>',
-    "bars": '<svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#0b2b25"/><path d="M12 40h10V30H12zM24 40h10V22H24zM36 40h10V12H36z" fill="#c6e35b"/><path d="M10 44h36" stroke="#fff" stroke-width="2.5"/></svg>',
+    "ship": '<svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#16132e"/><path d="M10 36h36l-6 8H16z" fill="#f89003"/><path d="M28 12v22M28 14l10 16H28" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="44" cy="14" r="3" fill="#e5141e"/></svg>',
+    "plane": '<svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#16132e"/><path d="M8 30l22-6 16-12 2 4-12 14-6 14-4-2 2-10-16 2z" fill="#f89003"/><path d="M14 40h10M30 44h12" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3"/></svg>',
+    "bars": '<svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="#16132e"/><path d="M12 40h10V30H12zM24 40h10V22H24zM36 40h10V12H36z" fill="#f89003"/><path d="M10 44h36" stroke="#fff" stroke-width="2.5"/></svg>',
 }
 
 TOOLS = """<ol class="tools">
@@ -131,25 +131,25 @@ WAVE = "".join(f"Q{x+30},{-6} {x+60},0 T{x+120},0 " for x in range(0, 960, 120))
 
 SHIP_SCENE = f"""<div class="scene" role="img" aria-label="Animated scene: a ship at night unseen until a lighthouse beam sweeps across and lights it up">
 <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061a16"/><stop offset="1" stop-color="#12392f"/></linearGradient>
-<linearGradient id="beam1" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#c6e35b" stop-opacity=".75"/><stop offset="1" stop-color="#c6e35b" stop-opacity="0"/></linearGradient>
-<linearGradient id="sea1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3029"/><stop offset="1" stop-color="#061a16"/></linearGradient></defs>
+<defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a1c"/><stop offset="1" stop-color="#221d45"/></linearGradient>
+<linearGradient id="beam1" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f89003" stop-opacity=".75"/><stop offset="1" stop-color="#f89003" stop-opacity="0"/></linearGradient>
+<linearGradient id="sea1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#191540"/><stop offset="1" stop-color="#0b0a1c"/></linearGradient></defs>
 <rect width="600" height="360" fill="url(#sky1)"/>{STARS}
-<circle cx="88" cy="70" r="20" fill="#e9f2c8"/><circle cx="97" cy="64" r="18" fill="#0a221d"/>
+<circle cx="88" cy="70" r="20" fill="#fff4d6"/><circle cx="97" cy="64" r="18" fill="#0a221d"/>
 <path class="beam" d="M500 118 L-40 40 L-40 230 Z" fill="url(#beam1)" opacity=".55"/>
-<path d="M430 360 L470 236 Q500 214 560 222 L600 240 L600 360Z" fill="#081f1a"/>
-<path d="M490 230 L496 128 L512 128 L518 230Z" fill="#fbfaf5"/><path d="M493 190h22v10h-22zM494 156h20v9h-20z" fill="#ff7a5c"/>
-<rect x="492" y="108" width="24" height="20" rx="3" fill="#0b2b25" stroke="#c6e35b" stroke-width="2"/><circle cx="504" cy="118" r="6" fill="#c6e35b"/><path d="M488 108h32l-16-12z" fill="#fbfaf5"/>
+<path d="M430 360 L470 236 Q500 214 560 222 L600 240 L600 360Z" fill="#100e25"/>
+<path d="M490 230 L496 128 L512 128 L518 230Z" fill="#fcfbff"/><path d="M493 190h22v10h-22zM494 156h20v9h-20z" fill="#e5141e"/>
+<rect x="492" y="108" width="24" height="20" rx="3" fill="#16132e" stroke="#f89003" stroke-width="2"/><circle cx="504" cy="118" r="6" fill="#f89003"/><path d="M488 108h32l-16-12z" fill="#fcfbff"/>
 <rect y="262" width="600" height="98" fill="url(#sea1)"/>
 <g class="bob"><g transform="translate(150 214)">
-<path d="M0 30 L170 30 L150 58 L18 58 Z" fill="#fbfaf5"/><path d="M0 30 L170 30 L166 36 L3 36Z" fill="#c6e35b"/>
-<rect x="44" y="6" width="74" height="24" rx="3" fill="#dfe9e4"/><rect x="62" y="-10" width="40" height="16" rx="2" fill="#dfe9e4"/>
-<path d="M81 -10 V-46 M81 -40 L112 -22" stroke="#dfe9e4" stroke-width="3" fill="none"/>
+<path d="M0 30 L170 30 L150 58 L18 58 Z" fill="#fcfbff"/><path d="M0 30 L170 30 L166 36 L3 36Z" fill="#f89003"/>
+<rect x="44" y="6" width="74" height="24" rx="3" fill="#dcd8f2"/><rect x="62" y="-10" width="40" height="16" rx="2" fill="#dcd8f2"/>
+<path d="M81 -10 V-46 M81 -40 L112 -22" stroke="#dcd8f2" stroke-width="3" fill="none"/>
 <g class="glow">{"".join(f'<rect x="{52+i*16}" y="13" width="9" height="8" rx="1.5" fill="#ffd66b"/>' for i in range(4))}</g>
-<path d="M0 58 Q85 66 170 58" stroke="#c6e35b" stroke-width="2" fill="none" opacity=".3"/></g></g>
-<g class="waves"><path d="M0 0 {WAVE}" transform="translate(0 270)" fill="none" stroke="#7d9b8f" stroke-width="2" opacity=".5"/></g>
-<g class="waves b"><path d="M0 0 {WAVE}" transform="translate(-60 300)" fill="none" stroke="#7d9b8f" stroke-width="2" opacity=".35"/></g>
-<g class="waves"><path d="M0 0 {WAVE}" transform="translate(-30 332)" fill="none" stroke="#7d9b8f" stroke-width="2" opacity=".25"/></g>
+<path d="M0 58 Q85 66 170 58" stroke="#f89003" stroke-width="2" fill="none" opacity=".3"/></g></g>
+<g class="waves"><path d="M0 0 {WAVE}" transform="translate(0 270)" fill="none" stroke="#8e89b0" stroke-width="2" opacity=".5"/></g>
+<g class="waves b"><path d="M0 0 {WAVE}" transform="translate(-60 300)" fill="none" stroke="#8e89b0" stroke-width="2" opacity=".35"/></g>
+<g class="waves"><path d="M0 0 {WAVE}" transform="translate(-30 332)" fill="none" stroke="#8e89b0" stroke-width="2" opacity=".25"/></g>
 </svg><span class="cap" aria-hidden="true">Visibility turns the light on</span></div>"""
 
 def _part(dx, dy, delay, body):
@@ -157,127 +157,204 @@ def _part(dx, dy, delay, body):
 
 BUILD_SCENE = f"""<div class="scene" role="img" aria-label="Animated scene: an aeroplane in flight while its wings, engines, tail and landing gear are fitted piece by piece">
 <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12392f"/><stop offset="1" stop-color="#1b4a3e"/></linearGradient></defs>
+<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#221d45"/><stop offset="1" stop-color="#2d2760"/></linearGradient></defs>
 <rect width="600" height="360" fill="url(#sky2)"/>
 <g class="cloud" opacity=".22"><ellipse cx="0" cy="70" rx="70" ry="16" fill="#fff"/><ellipse cx="30" cy="60" rx="40" ry="14" fill="#fff"/></g>
 <g class="cloud b" opacity=".16"><ellipse cx="0" cy="290" rx="90" ry="18" fill="#fff"/></g>
 <g class="cloud" style="animation-delay:-8s" opacity=".14"><ellipse cx="0" cy="200" rx="60" ry="12" fill="#fff"/></g>
 <g class="bob"><g transform="translate(300 180)">
-<path d="M-170 0 Q-180 -18 -150 -20 L150 -16 Q190 -12 196 0 Q190 12 150 16 L-150 20 Q-180 18 -170 0Z" fill="#fbfaf5"/>
-{"".join(f'<circle cx="{-110+i*26}" cy="-2" r="3.5" fill="#7d9b8f"/>' for i in range(9))}
-<path d="M168 -7 Q184 -6 188 0 L168 0Z" fill="#0b2b25"/>
-{_part(-120,-140,0,'<path d="M-20 -16 L-90 -120 L-58 -120 L50 -16Z" fill="#dfe9e4"/><circle class="spark" cx="10" cy="-16" r="6" fill="#c6e35b"/>')}
-{_part(-120,140,.6,'<path d="M-20 16 L-90 120 L-58 120 L50 16Z" fill="#dfe9e4"/><circle class="spark" cx="10" cy="16" r="6" fill="#c6e35b"/>')}
-{_part(160,-120,1.2,'<rect x="-62" y="-84" width="44" height="16" rx="8" fill="#c6e35b"/><circle class="spark" cx="-40" cy="-76" r="6" fill="#fff"/>')}
-{_part(160,120,1.8,'<rect x="-62" y="68" width="44" height="16" rx="8" fill="#c6e35b"/><circle class="spark" cx="-40" cy="76" r="6" fill="#fff"/>')}
-{_part(-200,-40,2.4,'<path d="M-150 -16 L-188 -64 L-166 -64 L-124 -16Z" fill="#dfe9e4"/>')}
-{_part(0,140,3,'<path d="M30 20 v18 M24 40 h12 M-80 20 v18 M-86 40 h12" stroke="#ff7a5c" stroke-width="4" stroke-linecap="round"/>')}
+<path d="M-170 0 Q-180 -18 -150 -20 L150 -16 Q190 -12 196 0 Q190 12 150 16 L-150 20 Q-180 18 -170 0Z" fill="#fcfbff"/>
+{"".join(f'<circle cx="{-110+i*26}" cy="-2" r="3.5" fill="#8e89b0"/>' for i in range(9))}
+<path d="M168 -7 Q184 -6 188 0 L168 0Z" fill="#16132e"/>
+{_part(-120,-140,0,'<path d="M-20 -16 L-90 -120 L-58 -120 L50 -16Z" fill="#dcd8f2"/><circle class="spark" cx="10" cy="-16" r="6" fill="#f89003"/>')}
+{_part(-120,140,.6,'<path d="M-20 16 L-90 120 L-58 120 L50 16Z" fill="#dcd8f2"/><circle class="spark" cx="10" cy="16" r="6" fill="#f89003"/>')}
+{_part(160,-120,1.2,'<rect x="-62" y="-84" width="44" height="16" rx="8" fill="#f89003"/><circle class="spark" cx="-40" cy="-76" r="6" fill="#fff"/>')}
+{_part(160,120,1.8,'<rect x="-62" y="68" width="44" height="16" rx="8" fill="#f89003"/><circle class="spark" cx="-40" cy="76" r="6" fill="#fff"/>')}
+{_part(-200,-40,2.4,'<path d="M-150 -16 L-188 -64 L-166 -64 L-124 -16Z" fill="#dcd8f2"/>')}
+{_part(0,140,3,'<path d="M30 20 v18 M24 40 h12 M-80 20 v18 M-86 40 h12" stroke="#e5141e" stroke-width="4" stroke-linecap="round"/>')}
 </g></g>
-<g opacity=".5">{"".join(f'<line class="trailm" x1="{40-i*6}" x2="{120-i*6}" y1="{172+i*8}" y2="{172+i*8}" stroke="#c6e35b" stroke-width="2"/>' for i in range(3))}</g>
+<g opacity=".5">{"".join(f'<line class="trailm" x1="{40-i*6}" x2="{120-i*6}" y1="{172+i*8}" y2="{172+i*8}" stroke="#f89003" stroke-width="2"/>' for i in range(3))}</g>
 </svg><span class="cap" aria-hidden="true">Fitting parts without landing</span></div>"""
 
 SCALE_SCENE = f"""<div class="scene" role="img" aria-label="Animated scene: a small aircraft growing into a large airliner">
 <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid meet">
-<rect width="600" height="360" fill="#0b2b25"/>
+<rect width="600" height="360" fill="#16132e"/>
 {"".join(f'<line x1="0" x2="600" y1="{y}" y2="{y}" stroke="#ffffff0d"/>' for y in range(40,360,40))}
 <g class="cloud b" opacity=".14"><ellipse cx="0" cy="80" rx="80" ry="16" fill="#fff"/></g>
 <g class="grow"><g transform="translate(300 190)">
-<path d="M-200 0 Q-212 -22 -176 -24 L180 -20 Q230 -14 236 0 Q230 14 180 20 L-176 24 Q-212 22 -200 0Z" fill="#fbfaf5"/>
-<path d="M-30 -20 L-110 -140 L-70 -140 L60 -20Z M-30 20 L-110 140 L-70 140 L60 20Z" fill="#dfe9e4"/>
-<path d="M-176 -20 L-218 -74 L-192 -74 L-146 -20Z" fill="#dfe9e4"/>
-<rect x="-74" y="-100" width="46" height="18" rx="9" fill="#c6e35b"/><rect x="-74" y="82" width="46" height="18" rx="9" fill="#c6e35b"/>
-{"".join(f'<circle cx="{-140+i*30}" cy="-2" r="4" fill="#7d9b8f"/>' for i in range(10))}
-<path d="M196 -8 Q218 -6 222 0 L196 0Z" fill="#0b2b25"/></g></g>
+<path d="M-200 0 Q-212 -22 -176 -24 L180 -20 Q230 -14 236 0 Q230 14 180 20 L-176 24 Q-212 22 -200 0Z" fill="#fcfbff"/>
+<path d="M-30 -20 L-110 -140 L-70 -140 L60 -20Z M-30 20 L-110 140 L-70 140 L60 20Z" fill="#dcd8f2"/>
+<path d="M-176 -20 L-218 -74 L-192 -74 L-146 -20Z" fill="#dcd8f2"/>
+<rect x="-74" y="-100" width="46" height="18" rx="9" fill="#f89003"/><rect x="-74" y="82" width="46" height="18" rx="9" fill="#f89003"/>
+{"".join(f'<circle cx="{-140+i*30}" cy="-2" r="4" fill="#8e89b0"/>' for i in range(10))}
+<path d="M196 -8 Q218 -6 222 0 L196 0Z" fill="#16132e"/></g></g>
 </svg><span class="cap" aria-hidden="true">Small aircraft to airliner</span></div>"""
 
 PAGES = {}
 
 # ---------------- HOME ----------------
-PAGES["index.html"] = ("FOICT | Growth consultancy for ₹10 crore+ businesses",
- "Growth consultancy for ₹10 crore+ owner-led businesses. A 90-day, results-backed programme: talent mapping, skills training and a weekly scorecard.",
- f"""<section class="hero band"><div class="wrap">
+# ===== Story components (client's own narrative, Dec 2026 prototype) =====
+TREND = """<details class="trend">
+  <summary>See the trend and what it means for your business</summary>
+  <div class="trend-in">
+    <h3>Engagement fell 10 points from 2022 to 2025</h3>
+    <div class="tbars">
+      <div><span>2022</span><i><b style="width:33%"></b></i><span>33%</span></div>
+      <div><span>2023</span><i><b style="width:32%"></b></i><span>32%</span></div>
+      <div><span>2024</span><i><b style="width:30%"></b></i><span>30%</span></div>
+      <div><span>2025</span><i><b class="low" style="width:23%"></b></i><span>23%</span></div>
+    </div>
+    <p class="src">Gallup, % engaged in India, three-year rolling averages.</p>
+    <h3>FOICT's perspective</h3>
+    <p>Agree on what to measure, give it an owner and discuss the result in performance reviews. If performance affects recognition or pay, explain how. This is FOICT's perspective, not a causal finding from Gallup.</p>
+    <div class="grid2 ex">
+      <article class="excard"><p class="kick">Reported FOICT example</p><h3>SAP rollout</h3><p>The rollout stalled for six additional months. After its milestones were added to the responsible teams' KRAs and KPIs, it finished within one month.</p></article>
+      <article class="excard"><p class="kick">Illustrative example</p><h3>A college teaching team</h3><p>If part of teacher pay is tied to student outcomes, define the measure in advance. Learning progress from a baseline tells you more than raw exam scores alone.</p></article>
+    </div>
+  </div>
+</details>"""
+
+ENGAGE = f"""<div class="engage">
+  <div class="dots" id="dots" role="img" aria-label="100 squares: 23 engaged, 59 not engaged, 18 actively disengaged"></div>
   <div>
-    <h1>We create the power of <span class="accent">unfair advantage</span> in business</h1>
-    <p class="lead">You built a ₹10 crore company on your own judgement. Getting to ₹100 crore takes a team that can make those calls without you. That's the part we fix, in 90 days, with numbers you can check every week.</p>
-    <div class="ctas"><a class="btn pri" href="eligibility.html">Check eligibility</a><a class="btn ghost" href="diagnostic.html">Take the free growth check</a></div>
-    <p class="facts"><span><b>₹10 crore+</b> turnover</span><span><b data-n="90" data-s=" days">90 days</b> to measurable change</span><span><b data-n="150" data-s="+">150+</b> business frameworks</span></p>
+    <div class="key">
+      <div><b style="color:#2f9e44" data-n="23" data-s="%">23%</b><span>Engaged</span></div>
+      <div><b style="color:#6b6790" data-n="59" data-s="%">59%</b><span>Not engaged</span></div>
+      <div><b style="color:#c8101a" data-n="18" data-s="%">18%</b><span>Actively disengaged</span></div>
+    </div>
+    {GALLUP}
+  </div>
+</div>"""
+
+TOOLS3 = """<ol class="tools3">
+  <li><span>01</span><h3>ABC Talent Segmentation</h3><p>Understand the capabilities and potential already on your team.</p></li>
+  <li><span>02</span><h3>Skill Gap Analysis and Training</h3><p>Find the skills your growth plan needs and build them.</p></li>
+  <li><span>03</span><h3>360° Balanced Scorecard</h3><p>Give outcomes an owner and track progress weekly.</p></li>
+</ol>"""
+
+PHASEX = """<div class="phx" id="phx">
+  <input type="range" id="phxRange" min="0" max="3" step="1" value="0" aria-label="Programme phase">
+  <div class="phx-tabs" role="tablist" aria-label="Programme phases">
+    <button role="tab" aria-selected="true" data-i="0"><small>Day 1</small><b>Assess</b></button>
+    <button role="tab" aria-selected="false" data-i="1"><small>Phase 2</small><b>Prioritise</b></button>
+    <button role="tab" aria-selected="false" data-i="2"><small>Phase 3</small><b>Implement</b></button>
+    <button role="tab" aria-selected="false" data-i="3"><small>Day 90</small><b>Review</b></button>
+  </div>
+  <div class="phx-panel" role="tabpanel" aria-live="polite">
+    <div class="phx-p" data-i="0"><div><h3>Baseline &amp; map</h3><p>Audit roles, spot bottlenecks and agree on baseline metrics.</p></div><div><h3>Day-1 baseline</h3><p>Document current performance so the team can compare it with Day 90.</p></div></div>
+    <div class="phx-p" data-i="1" hidden><div><h3>Choose fixes</h3><p>Complete the ABC Talent Map and agree on the priority skills plan.</p></div><div><h3>ABC Talent Map</h3><p>See where to empower, coach, support or stretch team members.</p></div></div>
+    <div class="phx-p" data-i="2" hidden><div><h3>Link &amp; assign</h3><p>Apply 3S ownership, name backups and coach skill gaps.</p></div><div><h3>Skills Action Plan</h3><p>Pair each priority gap with a named owner and a specific action.</p></div></div>
+    <div class="phx-p" data-i="3" hidden><div><h3>Track &amp; sustain</h3><p>Compare Day-90 scorecard performance against the Day-1 baseline.</p></div><div><h3>360° Balanced Scorecard</h3><p>Compare weekly KPIs against the Day 1 baseline and decide which improvements to sustain.</p></div></div>
+  </div>
+  <p class="src">Intermediate timing is agreed at scope sign-off.</p>
+</div>"""
+
+FLOW = """<div class="flow" id="flow">
+  <div class="flow-fig">
+    <svg viewBox="0 0 220 220" role="img" aria-label="95% marketing and 5% sales">
+      <circle cx="110" cy="110" r="80" fill="none" stroke="#f3f1fb" stroke-width="34"/>
+      <circle class="seg-m" cx="110" cy="110" r="80" fill="none" stroke="#f89003" stroke-width="34" pathLength="100" stroke-dasharray="95 5" transform="rotate(-90 110 110)"/>
+      <circle class="seg-s" cx="110" cy="110" r="80" fill="none" stroke="#7a0fd8" stroke-width="34" pathLength="100" stroke-dasharray="5 95" stroke-dashoffset="-95" transform="rotate(-90 110 110)"/>
+      <text x="110" y="108" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="34" fill="#16132e">95/5</text>
+      <text x="110" y="132" text-anchor="middle" font-family="Lato, sans-serif" font-size="13" fill="#57537a">marketing / sales</text>
+    </svg>
+    <div class="flow-tabs" role="tablist" aria-label="Revenue flow steps">
+      <button role="tab" aria-selected="true" data-f="m">95% Marketing</button>
+      <button role="tab" aria-selected="false" data-f="s">5% Sales</button>
+    </div>
+  </div>
+  <div class="flow-panel" aria-live="polite">
+    <div data-f="m"><p class="kick">95% Marketing</p><h3>Marketing creates demand</h3><p>Build credibility, improve market visibility and earn customer trust through organic channels without relying on paid advertising.</p><p class="tagline">Brand, trust and organic demand</p></div>
+    <div data-f="s" hidden><p class="kick">5% Sales</p><h3>Sales converts demand</h3><p>The client's team engages customers, follows up on enquiries and closes business. FOICT helps identify missed opportunities in that process.</p><p class="tagline">Client-owned conversion</p><a class="btn line" href="contact.html">Discuss with FOICT</a></div>
+  </div>
+</div>"""
+
+PROMISE = '''<section class="band dark" id="guarantee"><div class="wrap promise">
+  <div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="sealc" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/><linearGradient id="sealg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#56c150"/><stop offset=".3" stop-color="#f89003"/><stop offset=".55" stop-color="#f51823"/><stop offset=".78" stop-color="#01c3fe"/><stop offset="1" stop-color="#9701f9"/></linearGradient></defs>
+    <circle cx="100" cy="100" r="96" fill="url(#sealg)"/><circle cx="100" cy="100" r="64" fill="#16132e"/><circle cx="100" cy="100" r="86" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <text font-family="Lato, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#ffffff"><textPath href="#sealc">GUARANTEED RESULTS · AGREED ON DAY 1 · MEASURED WEEKLY · </textPath></text>
+    <text x="100" y="98" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="34" fill="#ffffff">90</text>
+    <text x="100" y="120" text-anchor="middle" font-family="Lato, sans-serif" font-weight="700" font-size="12" fill="#f89003">DAY PROMISE</text></svg></div>
+  <div>
+    <h2>We charge for guaranteed results.</h2>
+    <p class="lead">Therefore we strictly choose clients by their commitment to succeed. Before we start, we put it in writing.</p>
+    <ol class="pledge">
+      <li><span><b>On Day 1</b> FOICT and the client agree on what to measure and who is responsible.</span></li>
+      <li><span><b>Every week</b> we review progress against the Day 1 baseline together.</span></li>
+      <li><span><b>Within the first 15 days</b>, if you're not satisfied, you can request a full refund under the agreed engagement terms.</span></li>
+    </ol>
+    <p style="margin-top:16px"><span class="pend">Exact remedy if agreed outcomes are missed at Day 90: awaiting FOICT's terms</span></p>
+  </div>
+</div></section>'''
+
+CHAPTERS = f'''<div class="chapters">
+  <a class="chap ch-vis" href="solutions.html#visibility">{SHIP_SCENE}<p class="kick">01 · Brand visibility</p><h3>A ship that travels in the night is not seen by anyone.</h3><p>A strong business can still go unnoticed.</p></a>
+  <a class="chap ch-ent" href="solutions.html#enterprise">{BUILD_SCENE}<p class="kick">02 · Build an enterprise</p><h3>Building an Enterprise is like Building an Aeroplane while flying.</h3><p>Generate revenue and improve profitability while you build.</p></a>
+  <a class="chap ch-scale" href="solutions.html#scale">{SCALE_SCENE}<p class="kick">03 · Upgrade to scale</p><h3>What needs to change for the next stage of growth?</h3><p>From a small aircraft to Boeing- or Airbus-scale operations.</p></a>
+</div>'''
+
+HOME_T = ("FOICT | The SME Growth Consultancy",
+ "FOICT creates the power of unfair advantage in business for Indian SMEs: a 90-day, results-guaranteed programme of talent segmentation, skills training and a 360° scorecard.")
+
+PAGES["index.html"] = (HOME_T[0], HOME_T[1], f"""<section class="hero band"><div class="wrap">
+  <div>
+    <p class="kick">Foict, the SME growth consultancy</p>
+    <h1>We create the power of <span class="accent">unfair advantage</span> in business.</h1>
+    <p class="lead">If business growth and profitability are your challenges, talk to us.</p>
+    <div class="ctas"><a class="btn pri" href="solutions.html">Explore Solutions</a><a class="btn ghost" href="eligibility.html">Check Eligibility</a></div>
+    <p class="facts"><span><b>Built for SMEs</b></span><span><b data-n="150" data-s="+">150+</b> business frameworks</span><span><b>90-Day</b> Promise</span></p>
+    <nav class="chips" aria-label="Solutions"><a class="chip ch-vis" href="solutions.html#visibility">Brand visibility</a><a class="chip ch-ent" href="solutions.html#enterprise">Build an enterprise</a><a class="chip ch-scale" href="solutions.html#scale">Upgrade to scale</a></nav>
   </div>
   <div class="climb" role="img" aria-label="Flight plan from a Day 1 baseline through Assess, Prioritise and Implement to a Day 90 review"><svg id="climb"></svg></div>
 </div></section>
 
-<section class="band"><div class="wrap symp">
-  <h2>Sound familiar?</h2>
-  <ul class="symptoms">
-    <li>You still sign off every purchase above ₹25,000.</li>
-    <li>Revenue went up last year. Profit didn't.</li>
-    <li>You hired a manager to free up your time, and now you manage the manager.</li>
-    <li>A two-week holiday means the phone rings every hour.</li>
-    <li>Your best salesperson left, and two clients went with them.</li>
-    <li>Everyone is busy, but nobody can tell you this week's numbers.</li>
-  </ul>
-  <p class="aside">None of this is a sales or marketing problem. It's a people and systems problem, and it's very common at this size.</p>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><p class="kick">The problem</p><h2>Out of 100 employees</h2></div><p class="lead">Gallup's India figures put the problem in perspective: what happens when people don't engage with the work? Gallup estimates disengagement costs India about ₹32.7 trillion a year in lost productivity.</p></div>
+  {ENGAGE}
+  {TREND}
 </div></section>
 
 <section class="band sage"><div class="wrap grid2 center">
   <div>
-    <h2>Only 23 out of every 100 employees in India are engaged at work</h2>
-    <p class="lead">The rest turn up, do what's asked and go home. At ₹5 crore you can carry that yourself. At ₹50 crore it quietly caps you.</p>
-    <div class="key">
-      <div><b style="color:#4a6e0a" data-n="23" data-s="%">23%</b><span>Engaged: they own their results and improve the work</span></div>
-      <div><b style="color:#4d6a5e" data-n="59" data-s="%">59%</b><span>Not engaged: present, doing the minimum</span></div>
-      <div><b style="color:#b8401f" data-n="18" data-s="%">18%</b><span>Actively disengaged: working against you</span></div>
-    </div>
-    {GALLUP}
-  </div>
-  <div class="dots" id="dots" role="img" aria-label="100 dots: 23 engaged, 59 not engaged, 18 actively disengaged"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2 style="max-width:18em">Where growth usually gets stuck</h2>
-  <div class="walls">
-    <a href="solutions.html#visibility"><h3>Nobody outside knows how good you are</h3><p>Plenty of strong ₹20 crore businesses are invisible to the buyers they want. That's brand visibility, and it's mostly marketing, not ad spend.</p><span aria-hidden="true">→</span></a>
-    <a href="solutions.html#enterprise"><h3>You're building the plane while flying it</h3><p>New people, new software, a second plant, all while this month's orders still have to go out on time.</p><span aria-hidden="true">→</span></a>
-    <a href="solutions.html#scale"><h3>What got you here won't get you there</h3><p>The systems that ran a 40-person company start to creak at 150. The upgrade starts with the people at the top.</p><span aria-hidden="true">→</span></a>
-  </div>
-</div></section>
-
-<section class="band dark"><div class="wrap grid2 center">
-  <div><h2>Not sure where you stand?</h2><p class="lead">Eight honest questions, about two minutes. You'll get a score and the one area we'd look at first. Nothing is sent to us unless you choose to apply.</p><div class="ctas"><a class="btn pri" href="diagnostic.html">Take the growth check</a></div></div>
-  {SCALE_SCENE}
-</div></section>
-
-<section class="band"><div class="wrap grid2 center">
-  <div>
-    <h2>What gets measured delivers results</h2>
-    <p class="lead">Everything we do runs on one simple model. Three working tools, each owned by one of your managers, all checked in a single weekly review against your Day 1 numbers.</p>
-    <ul class="mlist">
-      <li><b>People.</b> The ABC talent map shows who carries the business, who can grow and who is holding it back.</li>
-      <li><b>Skills.</b> A skills action plan closes the specific gaps your next stage needs, each with a named owner.</li>
-      <li><b>Measurement.</b> The 360° scorecard gives every outcome one owner and one weekly number.</li>
-    </ul>
-    <div class="ctas"><a class="btn ink" href="programme.html">See how the 90 days run</a></div>
+    <p class="kick">The solution</p>
+    <h2>What gets measured delivers results.</h2>
+    <p class="lead">Growth is not an accident. It is engineered.</p>
+    {TOOLS3}
+    <div class="ctas"><a class="btn ink" href="programme.html">Explore the 90-Day Promise</a></div>
   </div>
   <div class="model" role="img" aria-label="The FOICT 90-Day Promise: ABC talent map, skills plan and 360 degree scorecard around a weekly review">
 <svg viewBox="0 0 400 400">
-<circle cx="200" cy="200" r="182" fill="none" stroke="#c6e35b" stroke-width="2" stroke-dasharray="4 10" class="spin"/>
-<path d="M200 40 A160 160 0 0 1 338.6 280 L268.3 240 A80 80 0 0 0 200 120Z" fill="#0b2b25"/>
-<path d="M338.6 280 A160 160 0 0 1 61.4 280 L131.7 240 A80 80 0 0 0 268.3 240Z" fill="#12392f"/>
-<path d="M61.4 280 A160 160 0 0 1 200 40 L200 120 A80 80 0 0 0 131.7 240Z" fill="#1b4a3e"/>
-<g stroke="#fbfaf5" stroke-width="4"><line x1="200" y1="40" x2="200" y2="120"/><line x1="338.6" y1="280" x2="268.3" y2="240"/><line x1="61.4" y1="280" x2="131.7" y2="240"/></g>
-<circle cx="200" cy="200" r="74" fill="#c6e35b"/>
-<text x="200" y="192" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="22" fill="#0b2b25">90-Day</text>
-<text x="200" y="218" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="22" fill="#0b2b25">Promise</text>
+<circle cx="200" cy="200" r="182" fill="none" stroke="#f89003" stroke-width="2" stroke-dasharray="4 10" class="spin"/>
+<path d="M200 40 A160 160 0 0 1 338.6 280 L268.3 240 A80 80 0 0 0 200 120Z" fill="#16132e"/>
+<path d="M338.6 280 A160 160 0 0 1 61.4 280 L131.7 240 A80 80 0 0 0 268.3 240Z" fill="#221d45"/>
+<path d="M61.4 280 A160 160 0 0 1 200 40 L200 120 A80 80 0 0 0 131.7 240Z" fill="#2d2760"/>
+<g stroke="#fcfbff" stroke-width="4"><line x1="200" y1="40" x2="200" y2="120"/><line x1="338.6" y1="280" x2="268.3" y2="240"/><line x1="61.4" y1="280" x2="131.7" y2="240"/></g>
+<circle cx="200" cy="200" r="74" fill="#f89003"/>
+<text x="200" y="192" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="22" fill="#16132e">90-Day</text>
+<text x="200" y="218" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="22" fill="#16132e">Promise</text>
 <g font-family="Inter, sans-serif" font-weight="700" fill="#fff" text-anchor="middle">
-<text x="306" y="134" font-size="17">People</text><text x="306" y="154" font-size="13" font-weight="500" fill="#c6e35b">ABC map</text>
-<text x="200" y="322" font-size="17">Measurement</text><text x="200" y="342" font-size="13" font-weight="500" fill="#c6e35b">360° scorecard</text>
-<text x="94" y="134" font-size="17">Skills</text><text x="94" y="154" font-size="13" font-weight="500" fill="#c6e35b">Action plan</text>
+<text x="306" y="134" font-size="17">People</text><text x="306" y="154" font-size="13" font-weight="500" fill="#f89003">ABC map</text>
+<text x="200" y="322" font-size="17">Measurement</text><text x="200" y="342" font-size="13" font-weight="500" fill="#f89003">360° scorecard</text>
+<text x="94" y="134" font-size="17">Skills</text><text x="94" y="154" font-size="13" font-weight="500" fill="#f89003">Action plan</text>
 </g>
 </svg></div>
 </div></section>
 
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><p class="kick">Solutions</p><h2>Three chapters of growth</h2></div><p class="lead">Every SME meets these three challenges on the way to ₹100 crore. Each chapter shows what changes, and how FOICT helps.</p></div>
+  {CHAPTERS}
+</div></section>
+
+<section class="band sage"><div class="wrap">
+  <div class="sec-head"><div><p class="kick">90-Day Promise</p><h2>What changes between Day 1 and Day 90?</h2></div><p class="lead">Three working tools, clear ownership and progress tracked against the starting baseline. Drag the timeline or choose a phase.</p></div>
+  {PHASEX}
+</div></section>
+
+{PROMISE}
+
 <section class="band sage"><div class="wrap">
   <div class="sec-head"><h2>Not a coach. Not a typical consultant.</h2><p class="lead">Owners usually ask how we're different. This is the honest answer.</p></div>
-  <p class="swipe">Swipe the table to compare →</p><div class="scroll"><table class="cmp">
+  <div class="scroll"><table class="cmp">
     <thead><tr><th><span class="sr">Compare</span></th><th>Typical consultant</th><th>Business coach</th><th class="us">FOICT</th></tr></thead>
     <tbody>
       <tr><th>How you pay</th><td>By the day or by the project</td><td>Monthly retainer or programme fee</td><td class="us">Fee tied to outcomes agreed on Day 1</td></tr>
@@ -299,119 +376,108 @@ PAGES["index.html"] = ("FOICT | Growth consultancy for ₹10 crore+ businesses",
     <div class="ctas"><a class="btn line" href="about.html">About FOICT</a></div>
   </div>
 </div></section>
-
-
-<section class="band dark"><div class="wrap">
-  <div class="sec-head"><h2>What the 90 days look like</h2><p class="lead">On Day 1 we write down where you are. Every week after that, we check the same numbers together. No surprises on Day 90.</p></div>
-  {PHASES.format(a="", b="", c="", d="")}
-</div></section>
-
-<section class="band dark"><div class="wrap promise">
-  <div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="sealc" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
-    <circle cx="100" cy="100" r="96" fill="#c6e35b"/><circle cx="100" cy="100" r="86" fill="none" stroke="#0b2b25" stroke-width="2" stroke-dasharray="3 5"/>
-    <text font-family="Inter, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#0b2b25"><textPath href="#sealc">RESULTS-BACKED · AGREED ON DAY 1 · MEASURED WEEKLY · </textPath></text>
-    <text x="100" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="34" fill="#0b2b25">90</text>
-    <text x="100" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#0b2b25">DAY PROMISE</text></svg></div>
-  <div>
-    <h2>Our fee is on the line, not just our advice</h2>
-    <p class="lead">Growth advisors rarely tie what they charge to what actually changes in your business. We do, and we put it in writing before we start.</p>
-    <ol class="pledge">
-      <li><span><b>On Day 1</b> we agree which numbers should move, and record where they are today.</span></li>
-      <li><span><b>Every week</b> your managers and ours review those same numbers. No moving goalposts.</span></li>
-      <li><span><b>In the first 15 days</b>, if it isn't working for you, you get a full refund.</span></li>
-    </ol>
-    <p style="margin-top:16px"><span class="pend">Exact remedy if agreed outcomes are missed at Day 90: awaiting FOICT's terms</span></p>
-    <p class="small">Because we stake our fee, we take on a small number of owners at a time and will tell you on the first call if we don't think we can move your numbers. The ₹499 assessment is refunded in full if we don't accept you.</p>
-  </div>
-</div></section>
 """ + CTA)
 
-# ---------------- SOLUTIONS ----------------
-PAGES["solutions.html"] = ("Growth consulting for ₹10–100 crore businesses",
- "Brand visibility, building an enterprise and upgrading to scale: how FOICT solves the three growth walls ₹10–100 crore businesses hit.",
- phero("Solutions", "Where growth gets stuck, and what we do about it", "Most businesses between ₹10 crore and ₹100 crore hit at least one of these. Usually it shows up as a people problem long before it shows up in the P&L.",
-       None) + f"""
-<section class="band" id="visibility"><div class="wrap grid2">
-  <div>
-    <p class="kick">Brand visibility</p>
-    <h2>A ship that travels at night isn't seen by anyone</h2>
-    <p class="lead">A strong business can still go unnoticed. We make it easy for the right customers to recognise your brand, trust what you offer and start a conversation.</p>
-    <ul class="fit"><li><span><b>Recognition:</b> be noticed by the right buyers, not every buyer.</span></li><li><span><b>Trust:</b> show clearly why buyers can rely on you.</span></li><li><span><b>Opportunities:</b> turn interest into qualified enquiries.</span></li></ul>
-  </div>
-  <div style="display:grid;gap:18px">{SHIP_SCENE}<div class="card">
-    <h3>Our 95 / 5 rule</h3>
-    <p>95% of revenue work is marketing: positioning, reputation, relationships and content. That is not the same as ad spend. Sales closes the last 5%.</p>
-    <div class="split" role="img" aria-label="Bar split 95% marketing, 5% sales"><div class="m">95% Marketing</div><div class="s">5%</div></div>
-    <div class="splitkey"><p><b>Marketing</b> builds demand so buyers arrive already convinced.</p><p><b>Sales</b> confirms fit and closes, quickly.</p></div>
-  </div></div>
+PAGES["solutions.html"] = ("Solutions: brand visibility, building an enterprise, upgrading to scale",
+ "FOICT's solutions for Indian SMEs: brand visibility (95% marketing, 5% sales), building an enterprise while flying, and upgrading to scale.",
+ phero("Solutions", "Out of 100 employees", "Gallup's India figures put the problem in perspective: what happens when people don't engage with the work?") + f"""
+<section class="band"><div class="wrap">
+  {ENGAGE}
+  {TREND}
 </div></section>
 
-<section class="band sage" id="enterprise"><div class="wrap grid2 center">
-  <div>
-    <p class="kick">Building an enterprise</p>
-    <h2>Building an enterprise is like building an aeroplane while flying it</h2>
-    <p class="lead">We understand how hard it is. You have to keep revenue and profit climbing while you build the capabilities that let you deliver at a bigger size.</p>
-    <ul class="pills" aria-label="Enterprise capabilities"><li>Talent</li><li>Technology</li><li>Software</li><li>Infrastructure</li><li>Equipment</li></ul>
-  </div>
-  <div style="display:grid;gap:22px">{BUILD_SCENE}<p class="pull">Build the plane without stalling the engines.<small>Paraphrase of an entrepreneurship metaphor popularised by Reid Hoffman.</small></p></div>
+<section class="band sage"><div class="wrap grid2 center">
+  <div><p class="kick">The solution</p><h2>What gets measured delivers results.</h2><p class="lead">Foict, the SME growth consultancy. Growth is not an accident. It is engineered.</p><div class="ctas"><a class="btn ink" href="programme.html">Explore the 90-Day Promise</a></div></div>
+  {TOOLS3}
 </div></section>
 
-<section class="band" id="scale"><div class="wrap">
-  <div class="grid2 center" style="margin-bottom:40px"><div><p class="kick">Upgrading to scale</p><h2>What needs to change for the next stage of growth?</h2><p class="lead">Think of the jump from a small aircraft to Airbus-scale operations. A larger enterprise needs stronger systems at every point, starting with the people running it.</p></div>{SCALE_SCENE}</div>
+<nav class="chapnav" aria-label="Solutions chapters"><a class="ch-vis" href="#visibility">01 Brand visibility</a><a class="ch-ent" href="#enterprise">02 Build an enterprise</a><a class="ch-scale" href="#scale">03 Upgrade to scale</a></nav>
+
+<section class="band ch-vis" id="visibility"><div class="wrap">
+  <div class="grid2 center">
+    <div>
+      <p class="kick">01 · Brand visibility</p>
+      <h2>A ship that travels in the night is not seen by anyone.</h2>
+      <p class="lead">A strong business can still go unnoticed. Make it easy for the right customers to recognise your brand, trust what you offer and start a conversation.</p>
+    </div>
+    {SHIP_SCENE}
+  </div>
+  <ol class="steps3">
+    <li><span>01</span><h3>Recognition</h3><p>Be noticed by the right buyers.</p></li>
+    <li><span>02</span><h3>Trust</h3><p>Show why buyers can rely on you.</p></li>
+    <li><span>03</span><h3>Opportunities</h3><p>Turn interest into qualified enquiries.</p></li>
+  </ol>
+  <h3 class="flow-h">Marketing 95% (not advertising spend) and 5% sales.</h3>
+  {FLOW}
+</div></section>
+
+<section class="band sage ch-ent" id="enterprise"><div class="wrap">
+  <div class="grid2 center">
+    <div>
+      <p class="kick">02 · Build an enterprise</p>
+      <h2>Building an Enterprise is like Building an Aeroplane while flying.</h2>
+      <p class="src" style="margin-top:8px">Paraphrase of an entrepreneurship metaphor used by <a href="https://achievement.org/video/reid-hoffman-21/" rel="noopener">Reid Hoffman</a>.</p>
+      <p class="lead">We understand how difficult it is. Build the enterprise while generating revenue and improving profitability. Develop the talent, technology, software, infrastructure and equipment that let you deliver as you grow.</p>
+      <ul class="pills" aria-label="Enterprise capabilities"><li>Talent</li><li>Technology</li><li>Software</li><li>Infrastructure</li><li>Equipment</li></ul>
+    </div>
+    {BUILD_SCENE}
+  </div>
+</div></section>
+
+<section class="band ch-scale" id="scale"><div class="wrap">
+  <div class="grid2 center" style="margin-bottom:40px">
+    <div>
+      <p class="kick">03 · Upgrade to scale</p>
+      <h2>What needs to change for the next stage of growth?</h2>
+      <p class="lead">Think of the jump from a small aircraft to Boeing- or Airbus-scale operations. A larger enterprise needs stronger systems at every point, starting with the capabilities of the people running it.</p>
+    </div>
+    {SCALE_SCENE}
+  </div>
   <div class="plane">
-    <div class="fig" role="img" aria-label="Aircraft diagram with four numbered parts: cockpit, wings, engines, landing gear"><svg id="plane"></svg></div>
+    <div class="fig" role="img" aria-label="Aircraft diagram with numbered callouts: cockpit, engines, wings, landing gear"><svg id="plane"></svg></div>
     <ul class="parts">
       <li><span>1</span><b>Cockpit</b><span>Leadership and decision-making</span></li>
-      <li><span>2</span><b>Wings</b><span>Talent and capacity</span></li>
-      <li><span>3</span><b>Engines</b><span>Technology and equipment</span></li>
+      <li><span>2</span><b>Engines</b><span>Technology and equipment</span></li>
+      <li><span>3</span><b>Wings</b><span>Talent and capacity</span></li>
       <li><span>4</span><b>Landing gear</b><span>Infrastructure and operating software</span></li>
     </ul>
   </div>
-</div></section>
-
-<section class="band dark"><div class="wrap grid2">
-  <div><h2>Same three tools, whichever wall you've hit</h2><p class="lead">We don't sell a different package for each problem. The work starts in the same place every time: your people, their skills, and the numbers they own.</p><div class="ctas"><a class="btn pri" href="programme.html">See the programme</a></div></div>
-  {TOOLS.replace('class="tools"', 'class="tools" style="--g:#12392f"')}
+  <ol class="steps3" style="margin-top:40px">
+    <li><span>01</span><h3>Map existing talent</h3><p>Use ABC talent segmentation.</p></li>
+    <li><span>02</span><h3>Identify skill gaps</h3><p>Compare current ability with what growth demands.</p></li>
+    <li><span>03</span><h3>Train for the next stage</h3><p>Build the missing capabilities before they slow growth.</p></li>
+  </ol>
 </div></section>
 """ + CTA)
 
-# ---------------- PROGRAMME ----------------
-PAGES["programme.html"] = ("90-Day Programme: talent, skills and scorecard",
- "FOICT's 90-Day Promise: assess, prioritise, implement and review, with an ABC talent map, skills action plan and 360° balanced scorecard tracked weekly.",
- phero("90-Day Programme", "What actually changes between Day 1 and Day 90", "We write down where you are on Day 1. Then every week, your managers and ours look at the same numbers. By Day 90 you can see exactly what moved.",
-       [("90", "days, four phases"), ("3", "working tools you keep"), ("Weekly", "progress reviews")]) + f"""
+PAGES["programme.html"] = ("90-Day Promise: what changes between Day 1 and Day 90",
+ "FOICT's 90-Day Promise: assess, prioritise, implement and review, with an ABC Talent Map, Skills Action Plan and 360° Balanced Scorecard.",
+ phero("90-Day Promise", "What changes between Day 1 and Day 90?", "Three working tools, clear ownership and progress tracked against the starting baseline.",
+       [("90", "days, four phases"), ("3", "tangible outputs"), ("Weekly", "progress reviews")]) + f"""
 <section class="band"><div class="wrap">
-  <h2 style="margin-bottom:36px">How the 90 days run</h2>
-  {PHASES.format(a='<ul><li>Role and bottleneck audit</li><li>KPI agreement</li><li>Day 1 baseline report</li></ul>', b='<ul><li>ABC segmentation of every role</li><li>Gaps ranked by profit impact</li><li>Owners named</li></ul>', c='<ul><li>Targeted training</li><li>Role changes</li><li>Weekly scorecard reviews</li></ul>', d='<ul><li>Day 90 vs Day 1 report</li><li>Next-90-day plan</li><li>Handover to your team</li></ul>')}
-  <p class="src" style="margin-top:24px">Exact timing of Phases 2 and 3 is agreed at scope sign-off.</p>
+  <div class="sec-head"><h2>Explore the programme</h2><p class="lead">Drag the timeline or choose a phase.</p></div>
+  {PHASEX}
 </div></section>
 
 <section class="band sage"><div class="wrap">
-  <div class="sec-head"><h2>What you're left with</h2><p class="lead">Not a slide deck. Three things your managers open every Monday, long after we've finished.</p></div>
+  <h2 style="margin-bottom:28px">Three tangible outputs</h2>
   <div class="grid3">
-    <div class="card"><h3>ABC Talent Map</h3><p>A team-wide capability map with a clear decision for every role: grow, keep, change.</p></div>
-    <div class="card"><h3>Skills Action Plan</h3><p>Priority skill gaps, each paired with a named owner, a training route and a date.</p></div>
-    <div class="card"><h3>360° Balanced Scorecard</h3><p>Weekly KPIs across finance, customers, processes and people, tracked against your Day 1 baseline.</p></div>
+    <div class="card"><h3>ABC Talent Map</h3><p>A team-wide capability map with role decisions.</p></div>
+    <div class="card"><h3>Skills Action Plan</h3><p>Priority skill gaps paired with named owners.</p></div>
+    <div class="card"><h3>360° Balanced Scorecard</h3><p>Weekly KPIs tracked against the Day 1 baseline.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="guarantee"><div class="wrap grid2">
-  <div>
-    <h2>How the guarantee works</h2>
-    <p class="lead">Most consultants bill by the day. We don't. On Day 1 we agree which numbers should move, write down where they are today, and our fee depends on them.</p>
-    <p style="margin-top:18px"><span class="pend">Exact remedy if agreed outcomes are missed: awaiting FOICT's terms</span></p>
-    <p class="lead">It's also why we turn people down. If the owner isn't going to show up every week, no guarantee in the world will help.</p>
-  </div>
-  <div class="grid2" style="gap:18px">
-    <div class="dcard"><h3>FOICT owns</h3><p>Developing your people, improving how teams work, running the tools and the weekly review.</p></div>
-    <div class="dcard"><h3>You own</h3><p>Sales and production, decisions on roles, and making your managers available each week.</p></div>
-    <div class="dcard"><h3>₹499 assessment</h3><p>Fully refunded if we don't accept your application.</p></div>
-    <div class="dcard"><h3>15-day refund</h3><p>Not satisfied in the first 15 days? Full refund under the signed engagement terms. <a href="refund-policy.html" style="color:#c6e35b">Policy</a></p></div>
-  </div>
+{PROMISE}
+
+<section class="band"><div class="wrap grid2">
+  <div><h2>Scope and responsibilities</h2>
+    <ul class="fit"><li><span>FOICT helps develop people and improve how teams work. The client is directly responsible for sales and production.</span></li><li><span>At the start, FOICT and the client agree on what to measure and who is responsible. They review progress each week.</span></li></ul></div>
+  <div class="card"><h3>15-day refund policy</h3><p>If you're not satisfied within the first 15 days, you can request a full refund under the agreed engagement terms. Review the eligibility and request process before signing.</p><p style="margin-top:12px"><a href="refund-policy.html">Read the refund policy</a></p></div>
 </div></section>
 
 <section class="band sage"><div class="wrap grid2">
-  <div><h3>A good fit if you</h3><ul class="fit"><li><span>Run an owner-led business at ₹10 crore+ annual turnover</span></li><li><span>Want to reach the next stage, often ₹100 crore</span></li><li><span>Will commit managers' time every week for 90 days</span></li><li><span>Are willing to make role decisions based on the data</span></li></ul></div>
+  <div><h3>A good fit if you</h3><ul class="fit"><li><span>Run an SME at ₹10 crore+ annual turnover</span></li><li><span>Want to build a ₹100 crore business</span></li><li><span>Are committed to succeed, and will give your managers' time every week</span></li><li><span>Are willing to make role decisions based on the data</span></li></ul></div>
   <div><h3>Not a fit if you</h3><ul class="fit no"><li><span>Want someone to run sales or production for you</span></li><li><span>Are looking for a one-off training session</span></li><li><span>Can't share real numbers for the baseline</span></li><li><span>Are below ₹10 crore turnover today</span></li></ul></div>
 </div></section>
 """ + CTA)
@@ -454,18 +520,17 @@ PAGES["eligibility.html"] = ("Check eligibility",
   <div>
     <p class="crumbs"><a href="index.html">Home</a> / Check eligibility</p>
     <h1 style="font-size:clamp(36px,4.6vw,56px)">Want to build a <span class="accent">₹100 crore</span> business?</h1>
-    <p class="lead">We work with businesses doing ₹10 crore a year or more. Tell us a bit about yours and what's getting in the way. A real person reads every one.</p>
+    <p class="lead">Check the turnover requirement and prepare a business assessment for a 30-minute discovery call. Minimum business size: ₹10 crore in annual turnover.</p>
     <ol class="steps"><li>Confirm your turnover band</li><li>Send your business assessment</li><li>Pay the ₹499 assessment fee</li><li>Book a 30-minute discovery call</li></ol>
-    <p class="fee"><b>₹499</b> assessment fee, fully refunded if FOICT doesn't accept your application.</p>
+    <p class="fee"><b>₹499</b> assessment fee. If FOICT does not accept your application, the full ₹499 is refunded.</p>
   </div>
   <form class="fcard" id="form" novalidate>
     <fieldset id="turnover">
       <legend>Annual turnover</legend>
       <div class="opts">
         <label class="opt"><input type="radio" name="turnover" value="Below ₹10 crore"> Below ₹10 crore</label>
-        <label class="opt"><input type="radio" name="turnover" value="₹10–25 crore"> ₹10–25 crore</label>
-        <label class="opt"><input type="radio" name="turnover" value="₹25–100 crore"> ₹25–100 crore</label>
-        <label class="opt"><input type="radio" name="turnover" value="₹100 crore+"> Above ₹100 crore</label>
+        <label class="opt"><input type="radio" name="turnover" value="₹10 crore to below ₹25 crore"> ₹10 crore to below ₹25 crore</label>
+        <label class="opt"><input type="radio" name="turnover" value="₹25 crore and above"> ₹25 crore and above</label>
       </div>
       <div class="err" id="e-turnover"></div>
     </fieldset>
@@ -572,8 +637,8 @@ PAGES["diagnostic.html"] = ("Growth readiness check",
     <p id="dText"></p>
     <div class="bars" id="dBars"></div>
     <p id="dTrack" style="color:#fff;font-weight:600"></p>
-    <label for="dTurn" style="margin-top:18px;color:#d6e3dd">Your annual turnover</label>
-    <select id="dTurn"><option value="">Select</option><option>Below ₹10 crore</option><option>₹10–25 crore</option><option>₹25–100 crore</option><option>₹100 crore+</option></select>
+    <label for="dTurn" style="margin-top:18px;color:#d9d5f0">Your annual turnover</label>
+    <select id="dTurn"><option value="">Select</option><option>Below ₹10 crore</option><option>₹10 crore to below ₹25 crore</option><option>₹25 crore and above</option></select>
     <a class="btn pri" id="dGo" href="eligibility.html" style="margin-top:14px">Check eligibility</a>
     <button class="btn ghost" id="dReset" type="button" style="width:100%;margin-top:10px">Reset answers</button>
   </aside>
@@ -595,7 +660,7 @@ for f, (title, desc, body) in PAGES.items():
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 urls = "".join(f"<url><loc>{DOMAIN}/{'' if f == 'index.html' else f}</loc><lastmod>{TODAY}</lastmod></url>" for f in PAGES if f != "404.html")
 (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-(OUT / "manifest.webmanifest").write_text(json.dumps({"name": "FOICT", "short_name": "FOICT", "start_url": "index.html", "display": "standalone", "background_color": "#0b2b25", "theme_color": "#0b2b25", "icons": [{"src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=1))
+(OUT / "manifest.webmanifest").write_text(json.dumps({"name": "FOICT", "short_name": "FOICT", "start_url": "index.html", "display": "standalone", "background_color": "#16132e", "theme_color": "#16132e", "icons": [{"src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=1))
 llms = ["# FOICT", "", "> FOICT (Finding Opportunities in Changing Times) is a growth consultancy for owner-led Indian businesses with ₹10 crore or more in annual turnover. It runs a 90-day, results-measured programme built on three tools: ABC talent segmentation, skill gap analysis and training, and a 360° balanced scorecard tracked weekly against a Day 1 baseline.", "",
         "Key facts:", "- Minimum client size: ₹10 crore annual turnover", "- Assessment fee: ₹499, refunded in full if the application is not accepted", "- Programme refund: full refund if not satisfied within the first 15 days, under the signed engagement terms", "- The client remains responsible for sales and production", "", "## Pages"]
 llms += [f"- [{PAGES[f][0]}]({DOMAIN}/{f}): {PAGES[f][1]}" for f in PAGES if f != "404.html"]
