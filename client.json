@@ -1,0 +1,22 @@
+{
+  "_help": "The only file to edit when FOICT sends details. Leave a value empty and that part stays hidden on the site. Then run: python3 build.py",
+  "launch": false,
+  "domain": "https://foict-website-tlgd.vercel.app",
+  "legal_name": "",
+  "address": "",
+  "jurisdiction_city": "",
+  "refund_days": "",
+  "phone": "",
+  "whatsapp": "",
+  "email": "",
+  "linkedin": "",
+  "hours": "Monday to Saturday, 10 am to 7 pm IST",
+  "lead_endpoint": "",
+  "razorpay_link": "",
+  "booking_link": "",
+  "cloudflare_analytics_token": "",
+  "guarantee_remedy": "",
+  "legal_reviewed": false,
+  "founder": { "name": "", "photo": "", "bio": "", "note": "" },
+  "cases": []
+}

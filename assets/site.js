@@ -1,18 +1,7 @@
 /* FOICT site script. One file for every page. */
 {
-/* ===== CONFIG: the only place to edit before launch. Nothing secret belongs here. ===== */
-const CONFIG = {
-  phone: "",      // e.g. "+91 98xxx xxxxx"
-  whatsapp: "",   // digits with country code, e.g. "9198xxxxxxxx"
-  email: "",      // FOICT enquiries inbox
-  address: "",    // registered office, one line
-  hours: "Monday to Saturday, 10 am to 7 pm IST",
-  endpoint: "",   // Google Apps Script web-app URL (see apps-script/Code.gs)
-  payLink: "",    // Razorpay payment link for the ₹499 assessment fee
-  bookLink: "",   // Cal.com or Google Calendar booking page for the 30-minute call
-  linkedin: "",   // company LinkedIn page URL
-  cfAnalytics: "" // Cloudflare Web Analytics token (free, no cookies): dash.cloudflare.com > Web Analytics > Add site
-};
+/* settings come from client.json: build.py writes them into each page */
+const CONFIG = JSON.parse(document.getElementById("cfg").textContent);
 
 /* privacy-friendly analytics, loads only once a token is set */
 if (CONFIG.cfAnalytics) {
@@ -26,7 +15,6 @@ const $ = id => document.getElementById(id);
 const REDUCED = false; /* illustration loops play on every device, incl. reduced-motion phones (client request) */
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
 const el = (tag, text, attrs = {}) => { const n = document.createElement(tag); if (text) n.textContent = text; Object.assign(n, attrs); return n; };
-const pending = t => el("span", t || "pending from FOICT", { className: "pend" });
 
 /* year */
 document.querySelectorAll("[data-year]").forEach(n => n.textContent = new Date().getFullYear());
@@ -36,32 +24,6 @@ const mb = $("menuBtn"), nav = $("nav");
 if (mb && nav) {
   mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", String(o)); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); mb.focus(); } });
-}
-
-/* contact details */
-const contacts = [
-  ["Phone", CONFIG.phone, CONFIG.phone && "tel:" + CONFIG.phone.replace(/\s/g, "")],
-  ["WhatsApp", CONFIG.whatsapp && "+" + CONFIG.whatsapp, CONFIG.whatsapp && "https://wa.me/" + CONFIG.whatsapp],
-  ["Email", CONFIG.email, CONFIG.email && "mailto:" + CONFIG.email],
-  ["Office", CONFIG.address, ""],
-  ["LinkedIn", CONFIG.linkedin && "FOICT on LinkedIn", CONFIG.linkedin]
-];
-const fl = $("contactList");
-if (fl) contacts.forEach(([k, v, h]) => {
-  const li = el("li");
-  if (v) li.append(h ? el("a", k + ": " + v, { href: h, rel: "noopener" }) : el("span", k + ": " + v));
-  else li.append(k + " ", pending("pending"));
-  fl.append(li);
-});
-const cc = $("contactCards");
-if (cc) {
-  contacts.concat([["Hours", CONFIG.hours, ""]]).forEach(([k, v, h]) => {
-    const c = el("div", "", { className: "ccard" });
-    c.append(el("small", k));
-    if (v) c.append(h ? el("a", v, { href: h, rel: "noopener" }) : el("span", v, { className: "v" }));
-    else c.append(pending());
-    cc.append(c);
-  });
 }
 
 /* 100-dot engagement grid */
@@ -151,12 +113,16 @@ if (CONFIG.whatsapp || CONFIG.phone) {
   document.body.append(dock);
 }
 
-/* sticky mobile CTA, appears after the hero, hidden on the form itself */
-if (!document.getElementById("form")) {
-  const m = el("a", "Check eligibility", { className: "mcta", href: "eligibility.html" });
+/* mobile CTA, appears after the hero, hidden on the form itself; the visitor can close it for the visit */
+let mctaOff = false; try { mctaOff = sessionStorage.getItem("foict-mcta") === "off"; } catch (_) {}
+if (!document.getElementById("form") && !mctaOff) {
+  const m = el("div", "", { className: "mcta" }), x = el("button", "×", { type: "button" });
+  x.setAttribute("aria-label", "Hide this button");
+  m.append(el("a", "Check eligibility", { href: "/eligibility" }), x);
   document.body.append(m);
-  const onScroll = () => m.classList.toggle("show", scrollY > 520 && innerHeight + scrollY < document.body.scrollHeight - 300);
+  const onScroll = () => { const on = scrollY > 520 && innerHeight + scrollY < document.body.scrollHeight - 300; m.classList.toggle("show", on); m.inert = !on; };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  x.addEventListener("click", () => { removeEventListener("scroll", onScroll); m.remove(); try { sessionStorage.setItem("foict-mcta", "off"); } catch (_) {} });
 }
 
 /* growth readiness diagnostic */
@@ -197,7 +163,7 @@ if (dg) {
   };
   dg.addEventListener("change", calc);
   const tv = $("dTurn"), go = $("dGo");
-  const setGo = () => { go.href = "eligibility.html" + (tv.value ? "?turnover=" + encodeURIComponent(tv.value) : ""); };
+  const setGo = () => { go.href = "/eligibility" + (tv.value ? "?turnover=" + encodeURIComponent(tv.value) : ""); };
   tv.addEventListener("change", setGo); setGo();
   $("dReset").addEventListener("click", () => { dg.querySelectorAll("input[value='3']").forEach(r => r.checked = true); calc(); });
   calc();
@@ -263,16 +229,19 @@ if (form) {
     const summary = `FOICT assessment\nName: ${d.name} (${d.role || "role not given"})\nBusiness: ${d.business}\nTurnover: ${d.turnover}\nTeam size: ${d.team || "not given"}\nIndustry: ${d.industry}\nCity: ${d.city}\nMobile: ${d.phone}\nEmail: ${d.email}\nChallenge: ${d.challenge}`;
     let saved = false;
     if (CONFIG.endpoint) {
-      try { await fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...d, qualifies, page: location.pathname }) }); saved = true; } catch (_) { saved = false; }
+      /* read the backend's answer: only "ok" or "duplicate" means FOICT really has the lead */
+      try {
+        const r = await fetch(CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(d), signal: AbortSignal.timeout(20000) });
+        saved = ["ok", "duplicate"].includes((await r.json()).status);
+      } catch (_) { saved = false; }
     }
+    const channel = CONFIG.whatsapp || CONFIG.email;
+    const nextSteps = [CONFIG.payLink && "pay the ₹499 assessment fee", CONFIG.bookLink && "book your 30-minute discovery call"].filter(Boolean).join(" and ");
     const nodes = [];
-    if (qualifies) {
-      nodes.push(el("strong", saved ? "Assessment received. You meet the turnover minimum." : "You meet the turnover minimum."));
-      nodes.push(el("p", saved ? "Next: pay the ₹499 assessment fee and book your 30-minute discovery call. We reply within one working day." : "Send this assessment to FOICT with a button below, then pay the ₹499 fee and book your call."));
-    } else {
-      nodes.push(el("strong", "Thank you. FOICT currently works with businesses at ₹10 crore turnover and above."));
-      nodes.push(el("p", saved ? "We've kept your details and will share resources suited to your stage." : "Send your details anyway and FOICT will share resources suited to your stage."));
-    }
+    nodes.push(el("strong", (saved ? "Assessment received. " : "") + (qualifies ? "You meet the turnover minimum." : "FOICT currently works with businesses at ₹10 crore turnover and above.")));
+    nodes.push(el("p", saved
+      ? (qualifies ? (nextSteps ? "Next: " + nextSteps + "." : "FOICT will contact you with the payment and booking links.") : "Thank you. We've kept your details.")
+      : channel ? "Your assessment has not been sent yet. Send it to FOICT with a button below." : "Your assessment has not been sent: online submission isn't available right now. Copy it and keep it for when you speak to FOICT."));
     const row = el("div", "", { className: "row" });
     if (!saved && CONFIG.whatsapp) row.append(el("a", "Send on WhatsApp", { className: "btn", href: "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(summary), rel: "noopener" }));
     if (!saved && CONFIG.email) row.append(el("a", "Send by email", { className: "btn", href: "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("FOICT assessment: " + d.business) + "&body=" + encodeURIComponent(summary) }));

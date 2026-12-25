@@ -6,7 +6,7 @@
  * 1. Create a Google Sheet named "FOICT Leads" with FOICT's Google account.
  * 2. Extensions > Apps Script. Paste this file. Set NOTIFY_EMAIL below.
  * 3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
- * 4. Copy the web-app URL into CONFIG.endpoint in assets/site.js.
+ * 4. Copy the web-app URL into "lead_endpoint" in client.json, then run: python3 build.py
  */
 const NOTIFY_EMAIL = "";           // FOICT inbox that receives new-lead alerts
 const SHEET_NAME = "Leads";
@@ -35,17 +35,17 @@ function doPost(e) {
     const cache = CacheService.getScriptCache();
     const key = "p" + clean.phone.replace(/\D/g, "").slice(-10);
     if (cache.get(key)) return out_("duplicate");
-    cache.put(key, "1", 600);
 
     const qualifies = clean.turnover !== "Below ₹10 crore";
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) sh.appendRow(["Received", "Qualifies"].concat(FIELDS).concat(["Status"]));
     sh.appendRow([new Date(), qualifies ? "Yes" : "No"].concat(FIELDS.map(f => clean[f])).concat(["New"]));
+    cache.put(key, "1", 600);  // only after the lead is safely saved, so a failed try can be repeated
 
     if (NOTIFY_EMAIL) {
       const body = FIELDS.map(f => f + ": " + clean[f]).join("\n");
-      MailApp.sendEmail(NOTIFY_EMAIL, (qualifies ? "New qualified lead: " : "New lead (below ₹10 cr): ") + clean.business, body);
+      try { MailApp.sendEmail(NOTIFY_EMAIL, (qualifies ? "New qualified lead: " : "New lead (below ₹10 cr): ") + clean.business, body); } catch (_) { /* the lead is already in the sheet */ }
     }
     return out_("ok");
   } catch (err) {
