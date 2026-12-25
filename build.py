@@ -1,10 +1,31 @@
-"""Builds the FOICT static site into ./site. Edit DOMAIN, then run: python3 build.py"""
-import json, pathlib, datetime
+"""Builds the FOICT static site into the repo root. Client details live in client.json. Run: python3 build.py"""
+import datetime, hashlib, html, json, pathlib, re, sys
 
-DOMAIN = "https://www.foict.in"  # TODO: confirm FOICT's real domain before launch
 OUT = pathlib.Path(__file__).parent  # site lives at repo root
+C = json.loads((OUT / "client.json").read_text(encoding="utf-8"))
+DOMAIN = C["domain"].rstrip("/")
 TODAY = datetime.date.today().isoformat()
-VER = datetime.datetime.now().strftime("%Y%m%d%H%M")  # cache-buster for CSS/JS
+VER = hashlib.sha256(b"".join((OUT / "assets" / f).read_bytes() for f in ("site.js", "style.css", "fonts.css"))).hexdigest()[:10]  # cache-buster
+e = lambda v: html.escape(str(v), quote=True)
+
+# Launch gate: these must be filled before "launch": true is accepted (it also lifts the noindex header).
+NEEDED = ["legal_name", "address", "jurisdiction_city", "refund_days", "email", "lead_endpoint", "guarantee_remedy", "legal_reviewed"]
+MISSING = [k for k in NEEDED if not C[k]] + ([] if C["phone"] or C["whatsapp"] else ["phone or whatsapp"]) + (["domain"] if "vercel.app" in DOMAIN else [])
+if C["launch"] and MISSING:
+    sys.exit("Cannot launch. Still missing in client.json: " + ", ".join(MISSING))
+F = C["founder"]
+
+CONTACTS = [(k, v, h) for k, v, h in [
+    ("Phone", C["phone"], "tel:" + re.sub(r"\s", "", C["phone"])),
+    ("WhatsApp", C["whatsapp"] and "+" + C["whatsapp"], "https://wa.me/" + C["whatsapp"]),
+    ("Email", C["email"], "mailto:" + C["email"]),
+    ("Office", C["address"], ""),
+    ("LinkedIn", C["linkedin"] and "FOICT on LinkedIn", C["linkedin"]),
+    ("Hours", C["hours"], "")] if v]
+FOOT_CONTACTS = "".join(f'<li><a href="{e(h)}" rel="noopener">{k}: {e(v)}</a></li>' if h else f"<li><span>{e(v)}</span></li>" for k, v, h in CONTACTS)
+CARDS = "".join(f'<div class="ccard"><small>{k}</small>' + (f'<a href="{e(h)}" rel="noopener">{e(v)}</a>' if h else f'<span class="v">{e(v)}</span>') + "</div>" for k, v, h in CONTACTS)
+# public settings the page script needs; nothing secret belongs here
+CFG = json.dumps({"phone": C["phone"], "whatsapp": C["whatsapp"], "email": C["email"], "endpoint": C["lead_endpoint"], "payLink": C["razorpay_link"], "bookLink": C["booking_link"], "cfAnalytics": C["cloudflare_analytics_token"]}, ensure_ascii=False).replace("<", "\\u003c")
 
 NAV = [("index.html", "Home"), ("solutions.html", "Solutions"), ("programme.html", "90-Day Promise"), ("about.html", "About"), ("faq.html", "FAQ"), ("contact.html", "Contact")]
 
@@ -15,6 +36,7 @@ ORG = {
     "alternateName": "Finding Opportunities in Changing Times",
     "description": "Growth consultancy for owner-led Indian businesses with ₹10 crore+ turnover: ABC talent segmentation, skill gap training and a 360° balanced scorecard in a 90-day programme.",
     "url": DOMAIN + "/", "areaServed": "IN", "logo": DOMAIN + "/assets/foict-logo.png",
+    **({"telephone": C["phone"]} if C["phone"] else {}), **({"email": C["email"]} if C["email"] else {}), **({"address": C["address"]} if C["address"] else {}), **({"sameAs": [C["linkedin"]]} if C["linkedin"] else {}),
 }
 
 
@@ -23,12 +45,12 @@ def crumb_ld(file, title):
         return ""
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
-        {"@type": "ListItem", "position": 2, "name": title, "item": DOMAIN + "/" + file}]}
+        {"@type": "ListItem", "position": 2, "name": title, "item": DOMAIN + "/" + file.removesuffix(".html")}]}
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
 
 
 def head(file, title, desc):
-    url = DOMAIN + "/" + ("" if file == "index.html" else file)
+    url = DOMAIN + "/" + ("" if file == "index.html" else file.removesuffix(".html"))
     full = title if file == "index.html" else f"{title} | FOICT"
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
@@ -81,12 +103,13 @@ FOOT = f"""</main>
       <a class="flogo" href="index.html"><img src="assets/foict-logo.webp" alt="FOICT" width="879" height="494" loading="lazy"></a>
       <p>Finding Opportunities in Changing Times. We create the power of unfair advantage in business for owner-led companies across India.</p>
     </div>
-    <div><p class="fh">Explore</p><ul><li><a href="solutions.html">Solutions</a></li><li><a href="programme.html">90-Day Promise</a></li><li><a href="diagnostic.html">Free growth check</a></li><li><a href="about.html">About and results</a></li><li><a href="faq.html">FAQ</a></li><li><a href="eligibility.html">Check eligibility</a></li></ul></div>
-    <div><p class="fh">Contact</p><ul id="contactList"></ul></div>
+    <div><p class="fh">Explore</p><ul><li><a href="solutions.html">Solutions</a></li><li><a href="programme.html">90-Day Promise</a></li><li><a href="diagnostic.html">Free growth check</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li><li><a href="eligibility.html">Check eligibility</a></li></ul></div>
+    <div><p class="fh">Contact</p><ul><li><a href="contact.html">Contact FOICT</a></li>{FOOT_CONTACTS}</ul></div>
     <div><p class="fh">Legal</p><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="refund-policy.html">Refund policy</a></li></ul></div>
   </div>
   <div class="base"><span>© <span data-year></span> FOICT. All rights reserved.</span><span>Website by <a href="https://ampexweb.com" rel="noopener">AmpexWeb</a></span></div>
 </footer>
+<script type="application/json" id="cfg">{CFG}</script>
 <script src="assets/site.js?v={VER}" defer></script>
 </body>
 </html>
@@ -192,6 +215,39 @@ SCALE_SCENE = f"""<div class="scene" role="img" aria-label="Animated scene: a sm
 
 PAGES = {}
 
+def founder_block(text, cls):
+    return f'''<div class="{cls}">
+    <img class="fphoto" src="{e(F["photo"])}" alt="{e(F["name"])}, founder of FOICT" width="640" height="800" loading="lazy">
+    <div>{text}</div>
+  </div>'''
+
+HAS_FOUNDER = bool(F["name"] and F["photo"] and F["bio"])
+FOUNDER_HOME = f"""<section class="band"><div class="wrap">{founder_block(f'<h2>Why FOICT charges for results</h2><p class="lead">{e(F["note"])}</p><p style="margin-top:14px"><b>{e(F["name"])}</b>, Founder</p><div class="ctas"><a class="btn line" href="about.html">About FOICT</a></div>', "founder-note")}</div></section>
+""" if HAS_FOUNDER and F["note"] else ""
+
+WORK = """<ul class="fit"><li><span><b>Measured, not opinion.</b> Every recommendation is tied to a KPI on your scorecard.</span></li><li><span><b>People first.</b> Growth stalls in roles and skills long before it shows in the P&amp;L.</span></li><li><span><b>Owner accountable.</b> You stay in the cockpit. We build the crew and the instruments.</span></li><li><span><b>150+ frameworks.</b> Proven tools chosen for your situation, not one template for everyone.</span></li></ul>"""
+ABOUT_LEFT = founder_block(f'<p class="kick">Founder</p><h2 style="font-size:32px">{e(F["name"])}</h2><p class="lead" style="font-size:17px">{e(F["bio"])}</p>', "founder") if HAS_FOUNDER else '<div><h2>How we work</h2><p class="lead">You agree the measures on Day 1. We review them with your managers every week until Day 90.</p><div class="ctas"><a class="btn line" href="programme.html">See the 90-Day Promise</a></div></div>'
+
+def case_card(i, c):
+    rows = "".join(f"<dt>{t}</dt><dd>{e(c[k])}</dd>" for k, t in [("before", "Before"), ("changed", "What changed"), ("after", "After 90 days"), ("quote", "In the owner's words")] if c.get(k))
+    return f'<article class="case"><p class="kick">Case study {i}</p><h3>{e(c["title"])}</h3><dl>{rows}</dl></article>'
+
+if C["cases"]:
+    RESULTS = '<div class="sec-head"><h2>Results from real engagements</h2><p class="lead">Each case shows the Day 1 baseline and what changed.</p></div><div class="grid3">' + "".join(case_card(i, c) for i, c in enumerate(C["cases"], 1)) + "</div>"
+else:
+    RESULTS = """<div class="grid2 center"><div><p class="kick">Reported FOICT example</p><h2>A stalled SAP rollout, finished within a month</h2></div>
+  <div><p class="lead">The rollout stalled for six additional months. After its milestones were added to the responsible teams' KRAs and KPIs, it finished within one month.</p><p style="margin-top:14px"><a href="solutions.html">See what gets measured, and why it matters</a></p></div></div>"""
+ABOUT_BODY = f"""
+<section class="band"><div class="wrap grid2">
+  {ABOUT_LEFT}
+  <div>{"<h3>How we work</h3>" if HAS_FOUNDER else ""}{WORK}</div>
+</div></section>
+
+<section class="band sage" id="results"><div class="wrap">
+  {RESULTS}
+</div></section>
+"""
+
 # ---------------- HOME ----------------
 # ===== Story components (client's own narrative, Dec 2026 prototype) =====
 TREND = """<details class="trend">
@@ -283,9 +339,9 @@ PROMISE = '''<section class="band dark" id="guarantee"><div class="wrap promise"
       <li><span><b>Every week</b> we review progress against the Day 1 baseline together.</span></li>
       <li><span><b>Within the first 15 days</b>, if you're not satisfied, you can request a full refund under the agreed engagement terms.</span></li>
     </ol>
-    <p style="margin-top:16px"><span class="pend">Exact remedy if agreed outcomes are missed at Day 90: awaiting FOICT's terms</span></p>
+    %s
   </div>
-</div></section>'''
+</div></section>''' % (f'<p style="margin-top:16px"><b>If an agreed outcome is missed at Day 90:</b> {e(C["guarantee_remedy"])}</p>' if C["guarantee_remedy"] else "")
 
 CHAPTERS = f'''<div class="chapters">
   <a class="chap ch-vis" href="solutions.html#visibility">{SHIP_SCENE}<p class="kick">01 · Brand visibility</p><h3>A ship that travels in the night is not seen by anyone.</h3><p>A strong business can still go unnoticed.</p></a>
@@ -332,7 +388,7 @@ PAGES["index.html"] = (HOME_T[0], HOME_T[1], f"""<section class="hero band"><div
 <circle cx="200" cy="200" r="74" fill="#f89003"/>
 <text x="200" y="192" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="22" fill="#16132e">90-Day</text>
 <text x="200" y="218" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="700" font-size="22" fill="#16132e">Promise</text>
-<g font-family="Inter, sans-serif" font-weight="700" fill="#fff" text-anchor="middle">
+<g font-family="Lato, sans-serif" font-weight="700" fill="#fff" text-anchor="middle">
 <text x="306" y="134" font-size="17">People</text><text x="306" y="154" font-size="13" font-weight="500" fill="#f89003">ABC map</text>
 <text x="200" y="322" font-size="17">Measurement</text><text x="200" y="342" font-size="13" font-weight="500" fill="#f89003">360° scorecard</text>
 <text x="94" y="134" font-size="17">Skills</text><text x="94" y="154" font-size="13" font-weight="500" fill="#f89003">Action plan</text>
@@ -367,16 +423,7 @@ PAGES["index.html"] = (HOME_T[0], HOME_T[1], f"""<section class="hero band"><div
   <p class="src">General comparison of common engagement models, not of any named firm.</p>
 </div></section>
 
-<section class="band"><div class="wrap founder-note">
-  <div class="ph-img">Founder photo pending</div>
-  <div>
-    <h2>Why FOICT charges for results</h2>
-    <p class="lead">A short note from the founder: why FOICT was set up, the kind of businesses it works with, and why the fee depends on your numbers moving.</p>
-    <p style="margin-top:14px"><span class="pend">Awaiting founder's note, name and photo from FOICT</span></p>
-    <div class="ctas"><a class="btn line" href="about.html">About FOICT</a></div>
-  </div>
-</div></section>
-""" + CTA)
+{FOUNDER_HOME}""" + CTA)
 
 PAGES["solutions.html"] = ("Solutions: brand visibility, building an enterprise, upgrading to scale",
  "FOICT's solutions for Indian SMEs: brand visibility (95% marketing, 5% sales), building an enterprise while flying, and upgrading to scale.",
@@ -483,35 +530,9 @@ PAGES["programme.html"] = ("90-Day Promise: what changes between Day 1 and Day 9
 """ + CTA)
 
 # ---------------- ABOUT ----------------
-PAGES["about.html"] = ("About FOICT and client results",
- "About FOICT, Finding Opportunities in Changing Times: who we are, how we work and results from client engagements.",
- phero("About", "Finding opportunities in changing times", "We work with a handful of owner-led businesses at a time. That's deliberate: when our fee depends on your results, we can't spread ourselves thin.") + """
-<section class="band"><div class="wrap grid2">
-  <div class="founder">
-    <div class="ph-img">Founder photo pending</div>
-    <div><p class="kick">Founder</p><h2 style="font-size:32px">Founder name</h2><p class="lead" style="font-size:17px">Experience, industries served, and why FOICT exists.</p><p style="margin-top:14px"><span class="pend">Awaiting bio and photo from FOICT</span></p></div>
-  </div>
-  <div>
-    <h3>How we work</h3>
-    <ul class="fit"><li><span><b>Measured, not opinion.</b> Every recommendation is tied to a KPI on your scorecard.</span></li><li><span><b>People first.</b> Growth stalls in roles and skills long before it shows in the P&amp;L.</span></li><li><span><b>Owner accountable.</b> You stay in the cockpit. We build the crew and the instruments.</span></li><li><span><b>150+ frameworks.</b> Proven tools chosen for your situation, not one template for everyone.</span></li></ul>
-  </div>
-</div></section>
-
-<section class="band sage" id="results"><div class="wrap">
-  <div class="sec-head"><h2>Results from real engagements</h2><p class="lead">Each case shows the Day 1 baseline, the Day 90 result and the owner's own words.</p></div>
-  <div class="grid3">
-    <article class="case"><p class="kick">Case study 1</p><h3>Client name, industry, turnover band</h3>
-      <dl><dt>Before</dt><dd>Where the business was on Day 1</dd><dt>What changed</dt><dd>The roles, skills and measures we put in</dd><dt>After 90 days</dt><dd>The KPI that moved, with the number</dd><dt>In the owner's words</dt><dd>One honest sentence</dd></dl>
-      <p><span class="pend">Pending client data and permission</span></p></article>
-    <article class="case"><p class="kick">Case study 2</p><h3>Client name, industry, turnover band</h3>
-      <dl><dt>Before</dt><dd>Where the business was on Day 1</dd><dt>What changed</dt><dd>The roles, skills and measures we put in</dd><dt>After 90 days</dt><dd>The KPI that moved, with the number</dd><dt>In the owner's words</dt><dd>One honest sentence</dd></dl>
-      <p><span class="pend">Pending client data and permission</span></p></article>
-    <article class="case"><p class="kick">Case study 3</p><h3>Client name, industry, turnover band</h3>
-      <dl><dt>Before</dt><dd>Where the business was on Day 1</dd><dt>What changed</dt><dd>The roles, skills and measures we put in</dd><dt>After 90 days</dt><dd>The KPI that moved, with the number</dd><dt>In the owner's words</dt><dd>One honest sentence</dd></dl>
-      <p><span class="pend">Pending client data and permission</span></p></article>
-  </div>
-</div></section>
-""" + CTA)
+PAGES["about.html"] = ("About FOICT",
+ "About FOICT, Finding Opportunities in Changing Times: how the SME growth consultancy works with owner-led Indian businesses of ₹10 crore+ turnover.",
+ phero("About", "Finding opportunities in changing times", "We work with a handful of owner-led businesses at a time. That's deliberate: when our fee depends on your results, we can't spread ourselves thin.") + ABOUT_BODY + CTA)
 
 # ---------------- ELIGIBILITY ----------------
 PAGES["eligibility.html"] = ("Check eligibility",
@@ -539,7 +560,7 @@ PAGES["eligibility.html"] = ("Check eligibility",
       <div class="f"><label for="role">Your role</label><input type="text" id="role" maxlength="60" placeholder="Founder, MD, Director" autocomplete="organization-title"><div class="err" id="e-role"></div></div>
       <div class="f"><label for="biz">Business name</label><input type="text" id="biz" maxlength="120" autocomplete="organization"><div class="err" id="e-biz"></div></div>
       <div class="f"><label for="ind">Industry</label><input type="text" id="ind" maxlength="80"><div class="err" id="e-ind"></div></div>
-      <div class="f"><label for="phone">Mobile (WhatsApp)</label><input type="tel" id="phone" maxlength="14" inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx"><div class="err" id="e-phone"></div></div>
+      <div class="f"><label for="phone">Mobile (WhatsApp)</label><input type="tel" id="phone" maxlength="18" inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx"><div class="err" id="e-phone"></div></div>
       <div class="f"><label for="email">Email</label><input type="email" id="email" maxlength="120" autocomplete="email"><div class="err" id="e-email"></div></div>
       <div class="f"><label for="city">City</label><input type="text" id="city" maxlength="60" autocomplete="address-level2"><div class="err" id="e-city"></div></div>
       <div class="f"><label for="team">Team size</label><select id="team"><option value="">Select</option><option>Under 25</option><option>25–100</option><option>100–300</option><option>300+</option></select><div class="err" id="e-team"></div></div>
@@ -584,42 +605,54 @@ PAGES["faq.html"] = ("FAQ: results-backed growth consulting",
 
 # ---------------- CONTACT ----------------
 PAGES["contact.html"] = ("Contact FOICT",
- "Contact FOICT. Start with the eligibility check, or reach us by phone, WhatsApp or email.",
+ "Contact FOICT, the SME growth consultancy. Start with the two-minute eligibility check for businesses at ₹10 crore+ turnover, then book a 30-minute discovery call.",
  phero("Contact", "Talk to FOICT", "The fastest route is the eligibility check: it gets your details to us and books a discovery call. We reply within one working day.") + """
 <section class="band"><div class="wrap">
-  <div class="grid3" id="contactCards"></div>
-  <div class="ctas"><a class="btn ink" href="eligibility.html">Check eligibility</a></div>
+  <h2>How it works</h2>
+  <ol class="steps3">
+    <li><span>01</span><h3>Send your assessment</h3><p>Confirm your turnover band and tell us the challenge. It takes about two minutes.</p></li>
+    <li><span>02</span><h3>Pay the ₹499 fee</h3><p>Refunded in full if FOICT does not accept your application.</p></li>
+    <li><span>03</span><h3>Book a discovery call</h3><p>30 minutes on your business, your numbers and whether we're a fit.</p></li>
+  </ol>
+  <div class="ctas"><a class="btn ink" href="eligibility.html">Check eligibility</a><a class="btn line" href="diagnostic.html">Try the free growth check</a></div>
+</div></section>
+<section class="band sage"><div class="wrap">
+  <h2 style="margin-bottom:28px">""" + ("Contact details" if len(CONTACTS) > 1 else "When we are available") + """</h2>
+  <div class="grid3">""" + CARDS + """</div>
 </div></section>
 """)
 
 # ---------------- LEGAL ----------------
-DRAFT = '<p class="draft"><b>Draft for FOICT review.</b> This text was prepared by AmpexWeb as a starting point. Have it reviewed by FOICT\'s legal adviser and fill in the company details before launch.</p>'
+DRAFT = "" if C["legal_reviewed"] else '<p class="draft"><b>Draft.</b> This policy is awaiting legal review and is not yet in force.</p>'
 LEGAL = {
  "privacy.html": ("Privacy policy", "How FOICT collects, uses and protects information submitted through this website.", """
 <p class="upd">Last updated: {d}</p>
-<h2>Who we are</h2><p>This website is operated by FOICT (legal entity name and registered address: <span class="pend">to be added</span>). For privacy questions, contact us at the email on our <a href="contact.html">contact page</a>.</p>
+<h2>Who we are</h2><p>This website is operated by {who}. For privacy questions, contact us at the email on our <a href="contact.html">contact page</a>.</p>
 <h2>What we collect</h2><p>When you submit the eligibility form we collect your name, role, business name, industry, city, team size, turnover band, mobile number, email address and the challenge you describe. We do not collect payment details on this website.</p>
 <h2>Why we use it</h2><ul><li>To assess your application and contact you about it</li><li>To arrange a discovery call</li><li>To send information relevant to your enquiry</li></ul><p>We process this information on the basis of the consent you give when you submit the form, in line with India's Digital Personal Data Protection Act, 2023.</p>
 <h2>Who we share it with</h2><p>We do not sell your data. It is stored in tools we use to run the business (for example Google Workspace) and shared only with people at FOICT who need it to respond to you.</p>
 <h2>How long we keep it</h2><p>We keep enquiry data for up to 24 months after our last contact, unless you become a client, in which case contract records are kept as the law requires.</p>
 <h2>Your rights</h2><p>You can ask to see, correct or delete your data, or withdraw consent, by emailing us. We will respond within 30 days.</p>
-<h2>Cookies</h2><p>This website uses no tracking cookies. Fonts are loaded from Google Fonts.</p>"""),
+<h2>Cookies</h2><p>This website uses no tracking cookies. Fonts are served from this website, not from a third party. Answers to the growth check are saved only in your own browser.</p>"""),
  "terms.html": ("Terms of use", "Terms for using the FOICT website, including how applications and the results guarantee work.", """
 <p class="upd">Last updated: {d}</p>
 <h2>Use of this website</h2><p>The content on this website is general information about FOICT's services. It is not professional advice for your specific situation.</p>
 <h2>Results and guarantee</h2><p>Any guarantee applies only under the written engagement agreement signed between FOICT and the client, which sets out the agreed outcomes, how they are measured and the remedy if they are not met. Nothing on this website creates a guarantee by itself.</p>
 <h2>Applications</h2><p>Submitting the eligibility form does not create a contract. FOICT may accept or decline any application.</p>
 <h2>Intellectual property</h2><p>Text, graphics and frameworks on this website belong to FOICT and may not be copied for commercial use without permission.</p>
-<h2>Governing law</h2><p>These terms are governed by the laws of India. Courts at <span class="pend">city to be confirmed</span> have jurisdiction.</p>"""),
+<h2>Governing law</h2><p>These terms are governed by the laws of India. {courts}</p>"""),
  "refund-policy.html": ("Refund policy", "FOICT's refund policy for the ₹499 assessment fee and the 90-Day Programme.", """
 <p class="upd">Last updated: {d}</p>
-<h2>₹499 assessment fee</h2><p>If FOICT does not accept your application after reviewing your assessment, the full ₹499 is refunded to the original payment method within <span class="pend">number of</span> working days.</p>
+<h2>₹499 assessment fee</h2><p>If FOICT does not accept your application after reviewing your assessment, the full ₹499 is refunded to the original payment method{days}.</p>
 <h2>90-Day Programme: first 15 days</h2><p>If you are not satisfied within the first 15 days of the programme, you can request a full refund of the programme fee by writing to us, under the conditions set out in your signed engagement agreement.</p>
 <h2>After 15 days</h2><p>After the first 15 days, refunds and any results-related remedy are governed only by the signed engagement agreement.</p>
 <h2>How to request a refund</h2><p>Email us from the address you registered with, giving your business name and payment reference. We confirm receipt within two working days.</p>"""),
 }
+LV = {"d": TODAY, "who": e(C["legal_name"] or "FOICT") + (", " + e(C["address"]) if C["address"] else ""),
+      "courts": f'Courts at {e(C["jurisdiction_city"])} have jurisdiction.' if C["jurisdiction_city"] else "",
+      "days": f' within {e(C["refund_days"])} working days' if C["refund_days"] else ""}
 for f, (t, desc, body) in LEGAL.items():
-    PAGES[f] = (t, desc, phero(t, t, desc) + f'<section class="band"><div class="legal">{DRAFT}{body.format(d=TODAY)}</div></section>')
+    PAGES[f] = (t, desc, phero(t, t, desc) + f'<section class="band"><div class="legal">{DRAFT}{body.format(**LV)}</div></section>')
 
 PAGES["404.html"] = ("Page not found", "This page doesn't exist.",
  '<section class="band nf"><div><b>404</b><h1 style="font-size:36px">We could not find that page</h1><div class="ctas" style="justify-content:center"><a class="btn ink" href="index.html">Go home</a><a class="btn line" href="eligibility.html">Check eligibility</a></div></div></section>')
@@ -654,15 +687,26 @@ PAGES["programme.html"] = (p0[0], p0[1], p0[2] + '<script type="application/ld+j
 
 # ---------------- write ----------------
 for f, (title, desc, body) in PAGES.items():
-    (OUT / f).write_text(head(f, title, desc) + header(f) + body + FOOT, encoding="utf-8")
+    page = head(f, title, desc) + header(f) + body + FOOT
+    page = page.replace('href="index.html"', 'href="/"')
+    page = re.sub(r'href="([a-z-]+)\.html([#?"])', r'href="/\1\2', page)  # clean URLs, no redirect hop
+    assert 'class="pend"' not in page, f
+    (OUT / f).write_text(page, encoding="utf-8")
+
+v = json.loads((OUT / "vercel.json").read_text())
+glob = next(h["headers"] for h in v["headers"] if h["source"] == "/(.*)")
+glob[:] = [h for h in glob if h["key"] != "X-Robots-Tag"] + ([] if C["launch"] else [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}])
+(OUT / "vercel.json").write_text(json.dumps(v, indent=2) + "\n")
 
 (OUT / "assets" / "logo.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
-urls = "".join(f"<url><loc>{DOMAIN}/{'' if f == 'index.html' else f}</loc><lastmod>{TODAY}</lastmod></url>" for f in PAGES if f != "404.html")
+urls = "".join(f"<url><loc>{DOMAIN}/{'' if f == 'index.html' else f.removesuffix('.html')}</loc><lastmod>{TODAY}</lastmod></url>" for f in PAGES if f != "404.html")
 (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-(OUT / "manifest.webmanifest").write_text(json.dumps({"name": "FOICT", "short_name": "FOICT", "start_url": "index.html", "display": "standalone", "background_color": "#16132e", "theme_color": "#16132e", "icons": [{"src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=1))
+(OUT / "manifest.webmanifest").write_text(json.dumps({"name": "FOICT", "short_name": "FOICT", "start_url": "/", "display": "standalone", "background_color": "#16132e", "theme_color": "#16132e", "icons": [{"src": "/assets/favicon-192.png", "sizes": "192x192", "type": "image/png"}]}, indent=1))
 llms = ["# FOICT", "", "> FOICT (Finding Opportunities in Changing Times) is a growth consultancy for owner-led Indian businesses with ₹10 crore or more in annual turnover. It runs a 90-day, results-measured programme built on three tools: ABC talent segmentation, skill gap analysis and training, and a 360° balanced scorecard tracked weekly against a Day 1 baseline.", "",
         "Key facts:", "- Minimum client size: ₹10 crore annual turnover", "- Assessment fee: ₹499, refunded in full if the application is not accepted", "- Programme refund: full refund if not satisfied within the first 15 days, under the signed engagement terms", "- The client remains responsible for sales and production", "", "## Pages"]
-llms += [f"- [{PAGES[f][0]}]({DOMAIN}/{f}): {PAGES[f][1]}" for f in PAGES if f != "404.html"]
+llms += [f"- [{PAGES[f][0]}]({DOMAIN}/{'' if f == 'index.html' else f.removesuffix('.html')}): {PAGES[f][1]}" for f in PAGES if f != "404.html"]
 (OUT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
 print("built", len(PAGES), "pages")
+if MISSING:
+    print("Still needed from FOICT before launch:", ", ".join(MISSING + ([] if HAS_FOUNDER else ["founder"]) + ([] if C["cases"] else ["cases"])))

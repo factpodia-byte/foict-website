@@ -20,27 +20,24 @@ Built by AmpexWeb. A static, multi-page site with no framework and no build serv
 | `llms.txt` | Plain-language summary for AI search engines (ChatGPT, Perplexity, Google AI) |
 | `manifest.webmanifest` | Installable web-app manifest |
 | `assets/style.css` | All styles |
-| `assets/site.js` | All behaviour + **CONFIG block** |
-| `assets/logo.svg`, `og.png` | Placeholder logo mark, social share image |
+| `assets/site.js` | All behaviour (settings come from `client.json`) |
+| `assets/logo.svg`, `og.png` | Old logo mark (unused), social share image |
 | `robots.txt`, `sitemap.xml` | SEO files |
 | `apps-script/Code.gs` | Free backend: saves leads to Google Sheets and emails FOICT |
+| `client.json` | **Client details. The only file to edit before launch** |
 | `build.py` | Regenerates all pages from one template. Edit content here, then run `python3 build.py` |
 
 ## Go-live checklist
 
-0. **Remove the noindex header.** `vercel.json` currently sends `X-Robots-Tag: noindex, nofollow` so Google ignores the unfinished site. Delete that one header entry on launch day, then submit `sitemap.xml` in Search Console.
+1. Fill `client.json` with FOICT's details. Any empty value stays hidden on the site, so visitors never see a "pending" box.
+2. Lead backend: follow the steps at the top of `apps-script/Code.gs`, then put the web-app URL in `lead_endpoint`.
+3. Founder: `name`, `photo` (put the file in `assets/` and write `/assets/file.webp`), `bio`, `note`.
+4. Cases: each entry takes `title`, `before`, `changed`, `after`, `quote`. Use real, approved numbers only.
+5. After a lawyer has reviewed the policies, set `legal_reviewed` to `true`.
+6. Set `launch` to `true` and run `python3 build.py`. The build stops and lists what is missing, or removes the noindex header.
+7. Send one real test lead and confirm the sheet row and the email arrive. Then submit `sitemap.xml` in Search Console.
 
-1. **Fill CONFIG** at the top of `assets/site.js`: phone, WhatsApp, email, address, Razorpay link, booking link, LinkedIn.
-2. **Lead backend**: follow the steps at the top of `apps-script/Code.gs`, then paste the web-app URL into `CONFIG.endpoint`. Test one submission and confirm the row and email arrive.
-3. **Domain**: set `DOMAIN` in `build.py` to FOICT's real domain, run `python3 build.py` (updates canonical URLs, sitemap, social tags).
-4. **Content FOICT must supply** (marked with yellow "pending" tags on the site):
-   - Founder name, photo and bio (`about.html`)
-   - Three case studies with real before/after numbers (`about.html`)
-   - Exact guarantee remedy if agreed outcomes are missed (`programme.html`)
-   - Legal entity name, address, jurisdiction city, refund processing days (legal pages)
-   - High-resolution / vector logo (replace `assets/logo.svg`)
-5. **Legal review** of the privacy, terms and refund pages.
-6. **Search Console**: verify the domain and submit `sitemap.xml`.
+Internal links use clean URLs (`/about`), so the host must support them. Vercel does, through `cleanUrls`.
 
 ## 2026 technology in this build
 
@@ -52,12 +49,12 @@ Built by AmpexWeb. A static, multi-page site with no framework and no build serv
 | Animated SVG scenes | GIF-style loops (lighthouse, aircraft build, scale-up, hero flight) at about 5% of GIF weight, sharp at any size | Static frame with reduced motion |
 | Growth readiness diagnostic | Interactive 8-question tool, live score, passes turnover into the form | Works offline, no data sent |
 | AI-search readiness | llms.txt, Service/Offer, FAQ and Breadcrumb schema | n/a |
-| Floating WhatsApp and call dock | Appears automatically once CONFIG has numbers | Hidden |
+| Floating WhatsApp and call dock | Appears automatically once `client.json` has numbers | Hidden |
 | Reduced-motion support | All motion stops for users who ask their OS for less motion | n/a |
 
 ## Analytics
 
-Free, cookie-free Cloudflare Web Analytics: create a site at dash.cloudflare.com > Web Analytics, copy the token into `CONFIG.cfAnalytics` in `assets/site.js`. Nothing loads until the token is set.
+Free, cookie-free Cloudflare Web Analytics: create a site at dash.cloudflare.com > Web Analytics, copy the token into `cloudflare_analytics_token` in `client.json`. Nothing loads until the token is set.
 
 ## Audit (Lighthouse, mobile, before launch)
 
