@@ -107,7 +107,7 @@ FOOT = f"""</main>
     <div><p class="fh">Contact</p><ul><li><a href="contact.html">Contact FOICT</a></li>{FOOT_CONTACTS}</ul></div>
     <div><p class="fh">Legal</p><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="refund-policy.html">Refund policy</a></li></ul></div>
   </div>
-  <div class="base"><span>© <span data-year></span> FOICT. All rights reserved.</span><span>Website by <a href="https://ampexweb.com" rel="noopener">AmpexWeb</a></span></div>
+  <div class="base"><span>© <span data-year></span> FOICT. All rights reserved.</span><span>Maintained by <a href="https://ampexweb.com" target="_blank" rel="noopener nofollow">AmpexWeb</a></span></div>
 </footer>
 <script type="application/json" id="cfg">{CFG}</script>
 <script src="assets/site.js?v={VER}" defer></script>
@@ -688,6 +688,8 @@ PAGES["programme.html"] = (p0[0], p0[1], p0[2] + '<script type="application/ld+j
 # ---------------- write ----------------
 for f, (title, desc, body) in PAGES.items():
     page = head(f, title, desc) + header(f) + body + FOOT
+    if f == "index.html":  # the AmpexWeb credit passes ranking value from the homepage only
+        page = page.replace('rel="noopener nofollow">AmpexWeb', 'rel="noopener">AmpexWeb')
     page = page.replace('href="index.html"', 'href="/"')
     page = re.sub(r'href="([a-z-]+)\.html([#?"])', r'href="/\1\2', page)  # clean URLs, no redirect hop
     assert 'class="pend"' not in page, f
